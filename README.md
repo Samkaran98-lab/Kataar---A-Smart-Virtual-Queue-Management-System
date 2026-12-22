@@ -1,1 +1,1 @@
-# MEDICONNECT_java
+# Kataar:- A Smart Virtual Queue Management System
