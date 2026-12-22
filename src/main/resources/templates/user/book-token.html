@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(title='Book a token - Kataar', description='Choose a service, add priority if you need it and book your virtual queue token.')}"></head>
+<body class="app-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="app-shell">
+    <th:block th:replace="~{fragments/dashboard-sidebar :: sidebar(role='user', active='book')}"></th:block>
+
+    <div class="app-main">
+        <header class="app-topbar">
+            <button class="icon-btn sidebar-toggle" type="button" aria-label="Open navigation"
+                    aria-controls="app-sidebar" aria-expanded="false" data-sidebar-toggle>
+                <i data-lucide="menu" aria-hidden="true"></i>
+            </button>
+            <div class="app-topbar-title">
+                <h1>Book a token</h1>
+                <p>City Care Clinic &middot; Open until 6 PM</p>
+            </div>
+            <div class="app-topbar-actions">
+                <span class="topbar-date"><i data-lucide="calendar" aria-hidden="true"></i> Tue, 22 Dec</span>
+                <a href="#" class="icon-btn" th:href="@{/dashboard#notifications}" aria-label="View notifications">
+                    <i data-lucide="bell" aria-hidden="true"></i>
+                    <span class="icon-dot"></span>
+                </a>
+                <div class="topbar-user">
+                    <span class="avatar avatar-lime" aria-hidden="true">AK</span>
+                    <span class="topbar-user-meta">
+                        <strong>Aisha Khan</strong>
+                        <small>Customer</small>
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-content" id="main">
+            <div class="page-head">
+                <div class="page-head-copy">
+                    <a class="panel-link mb-2" th:href="@{/dashboard}">
+                        <i data-lucide="arrow-left" aria-hidden="true"></i>
+                        Back to dashboard
+                    </a>
+                    <h1 class="page-title">Join a queue</h1>
+                    <p class="page-subtitle">Pick a service, tell us when you are coming, and we will hold your place.</p>
+                </div>
+                <div class="page-head-actions">
+                    <a class="btn btn-outline" th:href="@{/display}">
+                        <i data-lucide="tv" aria-hidden="true"></i>
+                        View live board
+                    </a>
+                </div>
+            </div>
+
+            <div class="demo-region" data-demo-region>
+                <div class="demo-normal">
+                    <div class="booking-layout">
+                        <form class="booking-main" id="booking-form" th:action="@{/book-token}" method="post"
+                              data-booking-form novalidate>
+
+                            <div class="form-error" data-booking-error role="alert" hidden>
+                                <i data-lucide="alert-circle" aria-hidden="true"></i>
+                                <span>Please choose a service and a date before confirming your booking.</span>
+                            </div>
+
+                            <section class="booking-card" aria-labelledby="service-step-title">
+                                <div class="booking-card-head">
+                                    <span class="booking-step" aria-hidden="true">01</span>
+                                    <div>
+                                        <h2 id="service-step-title">Choose a service</h2>
+                                        <p>Live wait times from City Care Clinic.</p>
+                                    </div>
+                                </div>
+
+                                <fieldset class="booking-fieldset">
+                                    <legend class="form-label">Service</legend>
+                                    <!-- DUMMY service options -->
+                                    <div class="option-grid">
+                                        <label class="option-card">
+                                            <input type="radio" name="service" value="general-opd" checked
+                                                   data-service-option data-service-name="General OPD"
+                                                   data-service-wait="12" data-service-location="Counter 3">
+                                            <span class="option-card-top">
+                                                <span class="service-icon lime" aria-hidden="true"><i data-lucide="stethoscope"></i></span>
+                                                <span>
+                                                    <strong>General OPD</strong>
+                                                    <small>Doctor consultation and general check-up</small>
+                                                </span>
+                                                <span class="option-radio" aria-hidden="true"></span>
+                                            </span>
+                                            <span class="option-card-meta">
+                                                <span><i data-lucide="clock" aria-hidden="true"></i> ~12 min wait</span>
+                                                <span><i data-lucide="users" aria-hidden="true"></i> 8 in queue</span>
+                                            </span>
+                                        </label>
+
+                                        <label class="option-card">
+                                            <input type="radio" name="service" value="billing"
+                                                   data-service-option data-service-name="Billing &amp; payments"
+                                                   data-service-wait="5" data-service-location="Counter 1">
+                                            <span class="option-card-top">
+                                                <span class="service-icon" aria-hidden="true"><i data-lucide="credit-card"></i></span>
+                                                <span>
+                                                    <strong>Billing &amp; payments</strong>
+                                                    <small>Pay bills, collect receipts and insurance queries</small>
+                                                </span>
+                                                <span class="option-radio" aria-hidden="true"></span>
+                                            </span>
+                                            <span class="option-card-meta">
+                                                <span><i data-lucide="clock" aria-hidden="true"></i> ~5 min wait</span>
+                                                <span><i data-lucide="users" aria-hidden="true"></i> 3 in queue</span>
+                                            </span>
+                                        </label>
+
+                                        <label class="option-card">
+                                            <input type="radio" name="service" value="pharmacy"
+                                                   data-service-option data-service-name="Pharmacy"
+                                                   data-service-wait="8" data-service-location="Ground floor">
+                                            <span class="option-card-top">
+                                                <span class="service-icon cyan" aria-hidden="true"><i data-lucide="pill"></i></span>
+                                                <span>
+                                                    <strong>Pharmacy</strong>
+                                                    <small>Collect medicines and ask the pharmacist</small>
+                                                </span>
+                                                <span class="option-radio" aria-hidden="true"></span>
+                                            </span>
+                                            <span class="option-card-meta">
+                                                <span><i data-lucide="clock" aria-hidden="true"></i> ~8 min wait</span>
+                                                <span><i data-lucide="users" aria-hidden="true"></i> 5 in queue</span>
+                                            </span>
+                                        </label>
+
+                                        <label class="option-card">
+                                            <input type="radio" name="service" value="lab-tests"
+                                                   data-service-option data-service-name="Lab tests"
+                                                   data-service-wait="20" data-service-location="First floor">
+                                            <span class="option-card-top">
+                                                <span class="service-icon coral" aria-hidden="true"><i data-lucide="flask-conical"></i></span>
+                                                <span>
+                                                    <strong>Lab tests</strong>
+                                                    <small>Blood samples, diagnostics and reports</small>
+                                                </span>
+                                                <span class="option-radio" aria-hidden="true"></span>
+                                            </span>
+                                            <span class="option-card-meta">
+                                                <span><i data-lucide="clock" aria-hidden="true"></i> ~20 min wait</span>
+                                                <span><i data-lucide="clock" aria-hidden="true"></i> Closes 6 PM</span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                    <!-- /DUMMY -->
+                                </fieldset>
+                            </section>
+
+                            <section class="booking-card" aria-labelledby="visit-step-title">
+                                <div class="booking-card-head">
+                                    <span class="booking-step" aria-hidden="true">02</span>
+                                    <div>
+                                        <h2 id="visit-step-title">Plan your visit</h2>
+                                        <p>Choose where and when you will arrive.</p>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label" for="booking-location">Location</label>
+                                        <select class="form-select" id="booking-location" name="location" required
+                                                data-booking-location>
+                                            <option value="City Care Clinic" selected>City Care Clinic</option>
+                                            <option value="Riverside Diagnostics">Riverside Diagnostics</option>
+                                            <option value="Northside Community Desk">Northside Community Desk</option>
+                                        </select>
+                                        <div class="invalid-feedback">Choose a location.</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="booking-date">
+                                            Visit date
+                                            <span class="label-hint">Today or later</span>
+                                        </label>
+                                        <input class="form-control" id="booking-date" name="date" type="date"
+                                               value="2026-12-22" min="2026-12-22" required data-booking-date>
+                                        <div class="invalid-feedback">Choose a valid date.</div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group mb-0">
+                                    <label class="form-label" for="booking-notes">
+                                        Notes for the counter
+                                        <span class="label-hint">Optional</span>
+                                    </label>
+                                    <textarea class="form-control" id="booking-notes" name="notes"
+                                              placeholder="Anything the counter should know? For example, wheelchair access or a preferred language."></textarea>
+                                </div>
+
+                                <div class="notice-box mt-3">
+                                    <i data-lucide="user-check" aria-hidden="true"></i>
+                                    <span>Booking for <strong>Aisha Khan</strong> &middot; +91 98765 43210. You can update these details in your profile.</span>
+                                </div>
+                            </section>
+
+                            <section class="booking-card" aria-labelledby="priority-step-title">
+                                <div class="booking-card-head">
+                                    <span class="booking-step" aria-hidden="true">03</span>
+                                    <div>
+                                        <h2 id="priority-step-title">Add priority if you need it</h2>
+                                        <p>Priority is verified by staff at the counter.</p>
+                                    </div>
+                                </div>
+
+                                <fieldset class="booking-fieldset">
+                                    <legend class="form-label">Queue type</legend>
+                                    <div class="priority-grid">
+                                        <label class="priority-card">
+                                            <input type="radio" name="priority" value="standard" checked
+                                                   data-priority-option data-priority-name="Standard queue"
+                                                   data-priority-fee="0" data-priority-extra="0">
+                                            <span class="priority-icon" aria-hidden="true"><i data-lucide="users"></i></span>
+                                            <span class="priority-copy">
+                                                <strong>Standard queue</strong>
+                                                <span class="priority-desc">Join the regular line. Your live position updates as people are served.</span>
+                                            </span>
+                                            <span class="priority-price">Free</span>
+                                        </label>
+
+                                        <label class="priority-card">
+                                            <input type="radio" name="priority" value="priority"
+                                                   data-priority-option data-priority-name="Priority queue"
+                                                   data-priority-fee="50" data-priority-extra="-4">
+                                            <span class="priority-icon" aria-hidden="true"><i data-lucide="accessibility"></i></span>
+                                            <span class="priority-copy">
+                                                <strong>Priority queue</strong>
+                                                <span class="priority-desc">For seniors, pregnant customers, parents with infants and urgent needs.</span>
+                                            </span>
+                                            <span class="priority-price">&#8377;50</span>
+                                        </label>
+                                    </div>
+                                </fieldset>
+
+                                <div class="notice-box mt-3">
+                                    <i data-lucide="info" aria-hidden="true"></i>
+                                    <span><strong>How priority works:</strong> it moves you closer to the front, but staff may ask for a reason. Emergency cases are always seen first.</span>
+                                </div>
+                            </section>
+                        </form>
+
+                        <aside class="booking-summary" aria-labelledby="summary-title">
+                            <h2 id="summary-title">Booking summary</h2>
+                            <p>Review before you confirm.</p>
+
+                            <div class="summary-ticket">
+                                <span class="ticket-label">Your token preview</span>
+                                <div class="token-number">A<span class="token-sep">-</span>043</div>
+                                <small>Final token is issued when you confirm.</small>
+                            </div>
+
+                            <div class="summary-list">
+                                <div class="summary-row">
+                                    <span>Service</span>
+                                    <strong data-summary-service>General OPD</strong>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Location</span>
+                                    <strong data-summary-location>City Care Clinic</strong>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Date</span>
+                                    <strong data-summary-date>22 Dec 2026</strong>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Queue type</span>
+                                    <strong data-summary-priority>Standard queue</strong>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Estimated wait</span>
+                                    <strong data-summary-wait>~12 min</strong>
+                                </div>
+                                <div class="summary-row total">
+                                    <span>Pay at counter</span>
+                                    <strong data-summary-fee>&#8377;0</strong>
+                                </div>
+                            </div>
+
+                            <div class="form-error" data-booking-error role="alert" hidden>
+                                <i data-lucide="alert-circle" aria-hidden="true"></i>
+                                <span>Please choose a service and a date before confirming.</span>
+                            </div>
+
+                            <button class="btn btn-primary btn-lg" type="submit" form="booking-form">
+                                <span class="btn-label">Confirm booking</span>
+                                <i data-lucide="check" aria-hidden="true"></i>
+                            </button>
+
+                            <p class="booking-summary-note">
+                                <i data-lucide="shield-check" aria-hidden="true"></i>
+                                No payment is taken now. You can cancel free of charge until your turn is called.
+                            </p>
+                        </aside>
+                    </div>
+                </div>
+
+                <div th:replace="~{fragments/states :: skeleton}"></div>
+                <div th:replace="~{fragments/states :: empty(icon='calendar-x', title='No services are open right now', text='City Care Clinic is closed for new bookings today. Try again tomorrow or choose another location.', actionHref='/dashboard', actionLabel='Back to dashboard')}"></div>
+                <div th:replace="~{fragments/states :: error(title='Could not load services', text='The live service list is unavailable. Check your connection and try again.')}"></div>
+            </div>
+        </main>
+
+        <div th:replace="~{fragments/footer :: footerMini}"></div>
+    </div>
+</div>
+
+<nav th:replace="~{fragments/mobile-dock :: dock(role='user', active='book')}"></nav>
+
+<dialog class="app-dialog" id="booking-success-dialog" aria-labelledby="booking-success-title">
+    <div class="dialog-head">
+        <span class="dialog-icon is-success" aria-hidden="true"><i data-lucide="check"></i></span>
+        <button class="dialog-close" type="button" data-dialog-close aria-label="Close dialog">
+            <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+    </div>
+    <div class="dialog-body">
+        <h2 id="booking-success-title">Your token is booked</h2>
+        <p>We have held your place. Keep this token handy and watch your live position from the dashboard.</p>
+        <div class="dialog-token">
+            <div>
+                <span class="ticket-label">Token number</span>
+                <div class="token-number">A<span class="token-sep">-</span>043</div>
+                <small data-booking-success-service>General OPD &middot; City Care Clinic</small>
+                <small data-booking-success-wait>Estimated wait: ~12 min</small>
+            </div>
+            <div class="qr-box">
+                <img src="/img/qr-placeholder.svg" th:src="@{/img/qr-placeholder.svg}" alt="QR code placeholder for your new token" width="66" height="66">
+            </div>
+        </div>
+    </div>
+    <div class="dialog-actions">
+        <button class="btn btn-outline" type="button" data-dialog-close>Book another</button>
+        <a class="btn btn-primary" th:href="@{/my-token}">
+            View my token
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+        </a>
+    </div>
+</dialog>
+
+<th:block th:replace="~{fragments/head :: scripts}"></th:block>
+</body>
+</html>

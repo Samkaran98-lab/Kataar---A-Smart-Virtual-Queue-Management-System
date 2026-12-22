@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(title='Log in - Kataar', description='Log in to your Kataar account to track your token and join virtual queues.')}"></head>
+<body class="auth-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="auth-shell">
+    <aside class="auth-aside" aria-label="About Kataar">
+        <a href="/" class="brand brand-light" th:href="@{/}" aria-label="Kataar home">
+            <span class="brand-mark" aria-hidden="true"><i data-lucide="ticket"></i></span>
+            <span class="brand-name">kataar<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="auth-aside-copy">
+            <span class="eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                Welcome back
+            </span>
+            <h1>Your time is<br><span class="marker">waiting.</span></h1>
+            <p>Pick up where you left off. Your token, your place and your live updates are all right here.</p>
+            <ul class="auth-benefits">
+                <li><i data-lucide="activity" aria-hidden="true"></i> Live queue position, updated in seconds</li>
+                <li><i data-lucide="bell" aria-hidden="true"></i> A nudge before your turn, every time</li>
+                <li><i data-lucide="shield-check" aria-hidden="true"></i> Your details stay private and in your control</li>
+            </ul>
+        </div>
+
+        <!-- DUMMY testimonial -->
+        <blockquote class="auth-testimonial">
+            <p>&ldquo;I used to block out half a day for a 15-minute appointment. Kataar gave me those hours back.&rdquo;</p>
+            <footer>
+                <span class="avatar avatar-sm avatar-lime" aria-hidden="true">AK</span>
+                <span><strong>Aisha Khan</strong> Customer since 2025 &middot; Sample story</span>
+            </footer>
+        </blockquote>
+
+        <div class="auth-aside-foot">
+            <span>&copy; <span data-current-year>2026</span> Kataar</span>
+            <a th:href="@{/}">Back to home</a>
+        </div>
+    </aside>
+
+    <main class="auth-main" id="main">
+        <a href="/" class="brand auth-mobile-brand" th:href="@{/}" aria-label="Kataar home">
+            <span class="brand-mark" aria-hidden="true"><i data-lucide="ticket"></i></span>
+            <span class="brand-name">kataar<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="auth-card">
+            <div class="auth-card-head">
+                <h2>Log in to Kataar</h2>
+                <p>Good to see you again. Let us check where you are in line.</p>
+            </div>
+
+            <div class="form-error" data-form-error role="alert" hidden>
+                <i data-lucide="alert-circle" aria-hidden="true"></i>
+                <span>Please enter a valid email address and a password with at least 8 characters.</span>
+            </div>
+
+            <form th:action="@{/login}" method="post" data-demo-form="login" novalidate>
+                <div class="form-group">
+                    <label class="form-label" for="login-email">Email address</label>
+                    <div class="input-wrap">
+                        <i data-lucide="mail" aria-hidden="true"></i>
+                        <input class="form-control" id="login-email" name="email" type="email"
+                               placeholder="you@example.com" autocomplete="email" required>
+                    </div>
+                    <div class="invalid-feedback">Enter a valid email address.</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="login-password">
+                        Password
+                        <span class="label-hint">8+ characters</span>
+                    </label>
+                    <div class="input-wrap">
+                        <i data-lucide="lock" aria-hidden="true"></i>
+                        <input class="form-control has-action" id="login-password" name="password" type="password"
+                               placeholder="Enter your password" autocomplete="current-password"
+                               minlength="8" required>
+                        <button class="input-action" type="button" data-toggle-password="login-password"
+                                aria-controls="login-password" aria-label="Show password">
+                            <i data-lucide="eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="invalid-feedback">Your password must be at least 8 characters.</div>
+                </div>
+
+                <div class="form-between">
+                    <div class="form-check">
+                        <input class="form-check-input" id="remember-me" name="remember-me" type="checkbox">
+                        <label class="form-check-label" for="remember-me">Keep me signed in</label>
+                    </div>
+                    <a class="form-link" href="#">Forgot password?</a>
+                </div>
+
+                <button class="btn btn-primary btn-block btn-lg" type="submit">
+                    <span class="btn-label">Log in</span>
+                    <i data-lucide="arrow-right" aria-hidden="true"></i>
+                </button>
+            </form>
+
+            <div class="auth-demo">
+                <i data-lucide="sparkles" aria-hidden="true"></i>
+                <span><strong>Phase 1 preview:</strong> any valid email and an 8+ character password will open the demo dashboard. No account is created.</span>
+            </div>
+
+            <div class="auth-card-foot">
+                New to Kataar? <a th:href="@{/register}">Create an account</a>
+            </div>
+        </div>
+    </main>
+</div>
+
+<th:block th:replace="~{fragments/head :: scripts}"></th:block>
+</body>
+</html>

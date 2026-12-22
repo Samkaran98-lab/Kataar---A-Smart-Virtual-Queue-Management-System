@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(title='Staff panel - Kataar', description='Call the next token, skip no-shows and complete service from the Kataar staff panel.')}"></head>
+<body class="app-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="app-shell">
+    <th:block th:replace="~{fragments/dashboard-sidebar :: sidebar(role='staff', active='panel')}"></th:block>
+
+    <div class="app-main">
+        <header class="app-topbar">
+            <button class="icon-btn sidebar-toggle" type="button" aria-label="Open navigation"
+                    aria-controls="app-sidebar" aria-expanded="false" data-sidebar-toggle>
+                <i data-lucide="menu" aria-hidden="true"></i>
+            </button>
+            <div class="app-topbar-title">
+                <h1>Staff panel</h1>
+                <p>Counter 3 &middot; City Care Clinic</p>
+            </div>
+            <div class="app-topbar-actions">
+                <span class="topbar-date"><i data-lucide="calendar" aria-hidden="true"></i> Tue, 22 Dec</span>
+                <a href="#" class="icon-btn" th:href="@{/display}" aria-label="Open live display board">
+                    <i data-lucide="tv" aria-hidden="true"></i>
+                </a>
+                <div class="topbar-user">
+                    <span class="avatar avatar-lime" aria-hidden="true">RM</span>
+                    <span class="topbar-user-meta">
+                        <strong>Rohan Mehta</strong>
+                        <small>Counter staff</small>
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-content" id="main">
+            <div class="page-head">
+                <div class="page-head-copy">
+                    <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Shift open &middot; 9:00 AM - 6:00 PM</span>
+                    <h1 class="page-title">Good afternoon, Rohan</h1>
+                    <p class="page-subtitle">You are serving Counter 3. The live queue is updating in real time.</p>
+                </div>
+                <div class="page-head-actions">
+                    <button class="btn btn-outline" type="button" data-toast="Counter paused. New tokens will wait in the queue. (Demo only)">
+                        <i data-lucide="pause" aria-hidden="true"></i>
+                        Pause counter
+                    </button>
+                    <a class="btn btn-primary" th:href="@{/display}">
+                        <i data-lucide="external-link" aria-hidden="true"></i>
+                        Open display
+                    </a>
+                </div>
+            </div>
+
+            <div class="counter-bar">
+                <strong><i data-lucide="monitor" aria-hidden="true"></i> Counter 3</strong>
+                <span class="counter-divider" aria-hidden="true"></span>
+                <span class="counter-meta">Now serving <strong data-counter-token>A-041</strong></span>
+                <span class="counter-divider" aria-hidden="true"></span>
+                <span class="counter-meta"><strong data-stat-waiting>8</strong> waiting</span>
+                <span class="badge badge-soft-lime"><span class="status-dot" aria-hidden="true"></span> Accepting tokens</span>
+            </div>
+
+            <div class="staff-grid">
+                <div class="staff-main">
+                    <div class="demo-region" data-demo-region data-staff-region>
+                        <div class="demo-normal stack">
+                            <!-- DUMMY current token -->
+                            <section class="staff-now" aria-labelledby="serving-title">
+                                <div class="serving-active" data-serving-active>
+                                    <p class="serving-label" id="serving-title">
+                                        <span class="status-dot" aria-hidden="true"></span>
+                                        Now serving
+                                    </p>
+                                    <div class="serving-main">
+                                        <div>
+                                            <div class="serving-token" data-serving-token>A-041</div>
+                                            <p class="serving-customer">Customer: <strong data-serving-name>Meera Joshi</strong></p>
+                                            <div class="serving-meta">
+                                                <span class="badge badge-lime" data-serving-service>General OPD</span>
+                                                <span class="badge" data-serving-priority>Priority</span>
+                                                <span class="badge"><i data-lucide="map-pin" aria-hidden="true"></i> Checked in</span>
+                                            </div>
+                                        </div>
+                                        <div class="serving-counter">
+                                            <span>Counter</span>
+                                            <strong>03</strong>
+                                            <span class="mt-1" data-serving-time>2:14 PM</span>
+                                        </div>
+                                    </div>
+                                    <div class="staff-actions">
+                                        <button class="btn btn-outline" type="button" data-staff-action="call-next">
+                                            <i data-lucide="play" aria-hidden="true"></i>
+                                            Call next
+                                        </button>
+                                        <button class="btn btn-skip" type="button" data-staff-action="skip">
+                                            <i data-lucide="skip-forward" aria-hidden="true"></i>
+                                            Skip
+                                        </button>
+                                        <button class="btn btn-complete" type="button" data-staff-action="complete">
+                                            <i data-lucide="check" aria-hidden="true"></i>
+                                            Complete
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="serving-empty" data-serving-empty hidden>
+                                    <span class="state-icon" aria-hidden="true"><i data-lucide="check"></i></span>
+                                    <h2 data-serving-empty-title>Counter is free</h2>
+                                    <p data-serving-empty-text>Call the next person from the live queue when you are ready.</p>
+                                    <button class="btn btn-primary" type="button" data-staff-action="call-next">
+                                        <i data-lucide="play" aria-hidden="true"></i>
+                                        Call next token
+                                    </button>
+                                </div>
+                            </section>
+                            <!-- /DUMMY -->
+
+                            <section class="panel-card" id="queue" aria-labelledby="queue-title">
+                                <div class="panel-head">
+                                    <div>
+                                        <h2 id="queue-title">Live queue</h2>
+                                        <p><span data-queue-count>8</span> tokens waiting &middot; General OPD</p>
+                                    </div>
+                                    <div class="panel-head-actions">
+                                        <div class="queue-filters" role="group" aria-label="Filter queue">
+                                            <button class="is-active" type="button" data-queue-filter="all">All</button>
+                                            <button type="button" data-queue-filter="priority">Priority</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- DUMMY queue -->
+                                <div class="queue-list" data-queue-list>
+                                    <article class="queue-item is-next" data-queue-item data-token="A-043"
+                                             data-name="Vikram Singh" data-service="General OPD"
+                                             data-priority="true" data-wait="3">
+                                        <span class="queue-item-token">A-043</span>
+                                        <div class="queue-item-copy">
+                                            <strong>Vikram Singh</strong>
+                                            <small>General OPD &middot; Checked in 2:08 PM</small>
+                                        </div>
+                                        <span class="badge badge-coral">Priority</span>
+                                        <span class="queue-item-wait"><strong>~3 min</strong>waiting</span>
+                                    </article>
+                                    <article class="queue-item" data-queue-item data-token="A-044"
+                                             data-name="Sana Kapoor" data-service="General OPD"
+                                             data-priority="false" data-wait="6">
+                                        <span class="queue-item-token">A-044</span>
+                                        <div class="queue-item-copy">
+                                            <strong>Sana Kapoor</strong>
+                                            <small>General OPD &middot; Checked in 2:10 PM</small>
+                                        </div>
+                                        <span class="queue-item-wait"><strong>~6 min</strong>waiting</span>
+                                    </article>
+                                    <article class="queue-item" data-queue-item data-token="A-045"
+                                             data-name="Arjun Patel" data-service="General OPD"
+                                             data-priority="false" data-wait="9">
+                                        <span class="queue-item-token">A-045</span>
+                                        <div class="queue-item-copy">
+                                            <strong>Arjun Patel</strong>
+                                            <small>General OPD &middot; Checked in 2:12 PM</small>
+                                        </div>
+                                        <span class="queue-item-wait"><strong>~9 min</strong>waiting</span>
+                                    </article>
+                                    <article class="queue-item" data-queue-item data-token="B-012"
+                                             data-name="Nadia Fernandes" data-service="Billing"
+                                             data-priority="true" data-wait="4">
+                                        <span class="queue-item-token">B-012</span>
+                                        <div class="queue-item-copy">
+                                            <strong>Nadia Fernandes</strong>
+                                            <small>Billing &amp; payments &middot; Checked in 2:15 PM</small>
+                                        </div>
+                                        <span class="badge badge-coral">Priority</span>
+                                        <span class="queue-item-wait"><strong>~4 min</strong>waiting</span>
+                                    </article>
+                                    <article class="queue-item" data-queue-item data-token="A-046"
+                                             data-name="Ishaan Roy" data-service="General OPD"
+                                             data-priority="false" data-wait="13">
+                                        <span class="queue-item-token">A-046</span>
+                                        <div class="queue-item-copy">
+                                            <strong>Ishaan Roy</strong>
+                                            <small>General OPD &middot; Checked in 2:18 PM</small>
+                                        </div>
+                                        <span class="queue-item-wait"><strong>~13 min</strong>waiting</span>
+                                    </article>
+                                    <article class="queue-item" data-queue-item data-token="A-047"
+                                             data-name="Farah Ali" data-service="General OPD"
+                                             data-priority="false" data-wait="16">
+                                        <span class="queue-item-token">A-047</span>
+                                        <div class="queue-item-copy">
+                                            <strong>Farah Ali</strong>
+                                            <small>General OPD &middot; Checked in 2:21 PM</small>
+                                        </div>
+                                        <span class="queue-item-wait"><strong>~16 min</strong>waiting</span>
+                                    </article>
+                                    <article class="queue-item" data-queue-item data-token="A-048"
+                                             data-name="Dev Sharma" data-service="General OPD"
+                                             data-priority="false" data-wait="19">
+                                        <span class="queue-item-token">A-048</span>
+                                        <div class="queue-item-copy">
+                                            <strong>Dev Sharma</strong>
+                                            <small>General OPD &middot; Checked in 2:24 PM</small>
+                                        </div>
+                                        <span class="queue-item-wait"><strong>~19 min</strong>waiting</span>
+                                    </article>
+                                    <article class="queue-item" data-queue-item data-token="B-013"
+                                             data-name="Leena Mathew" data-service="Billing"
+                                             data-priority="false" data-wait="7">
+                                        <span class="queue-item-token">B-013</span>
+                                        <div class="queue-item-copy">
+                                            <strong>Leena Mathew</strong>
+                                            <small>Billing &amp; payments &middot; Checked in 2:26 PM</small>
+                                        </div>
+                                        <span class="queue-item-wait"><strong>~7 min</strong>waiting</span>
+                                    </article>
+                                </div>
+                                <!-- /DUMMY -->
+
+                                <div class="empty-inline" data-queue-empty hidden>
+                                    <i data-lucide="party-popper" aria-hidden="true"></i>
+                                    <span>The priority filter is clear. Switch back to <strong>All</strong> to see everyone waiting.</span>
+                                </div>
+
+                                <div class="queue-footer">
+                                    <span>Showing <strong data-queue-shown>8</strong> of <strong data-queue-total>8</strong> waiting</span>
+                                    <span><i data-lucide="refresh-cw" aria-hidden="true"></i> Auto-refreshes every 10s</span>
+                                </div>
+                            </section>
+                        </div>
+
+                        <div th:replace="~{fragments/states :: skeleton}"></div>
+                        <div th:replace="~{fragments/states :: empty(icon='check-circle-2', title='The queue is clear', text='There is no one waiting at Counter 3 right now. New tokens will appear here automatically.', actionHref='/display', actionLabel='Open display board')}"></div>
+                        <div th:replace="~{fragments/states :: error(title='Live queue unavailable', text='We lost the connection to the queue. Check the network and try again before calling anyone.')}"></div>
+                    </div>
+                </div>
+
+                <aside class="staff-side" aria-label="Counter insights">
+                    <section class="staff-stats" aria-label="Today's counter statistics">
+                        <div class="staff-stat">
+                            <span>Waiting</span>
+                            <strong data-stat-waiting>8</strong>
+                            <small><i data-lucide="users" aria-hidden="true"></i> across 2 services</small>
+                        </div>
+                        <div class="staff-stat">
+                            <span>Avg. service</span>
+                            <strong>4m</strong>
+                            <small><i data-lucide="clock" aria-hidden="true"></i> target 5m</small>
+                        </div>
+                        <div class="staff-stat">
+                            <span>Served today</span>
+                            <strong data-stat-served>32</strong>
+                            <small><i data-lucide="trending-up" aria-hidden="true"></i> +6 vs yesterday</small>
+                        </div>
+                    </section>
+
+                    <section class="panel-card" aria-labelledby="health-title">
+                        <div class="panel-head">
+                            <div>
+                                <h2 id="health-title">Queue health</h2>
+                                <p>Waiting by service right now.</p>
+                            </div>
+                            <span class="badge badge-soft-lime">Live</span>
+                        </div>
+                        <div class="queue-health-list">
+                            <!-- DUMMY service breakdown -->
+                            <div class="queue-health-item">
+                                <strong>General OPD</strong>
+                                <span>8 waiting &middot; ~12 min</span>
+                                <div class="queue-health-bar"><span data-progress="80"></span></div>
+                            </div>
+                            <div class="queue-health-item">
+                                <strong>Billing &amp; payments</strong>
+                                <span>3 waiting &middot; ~5 min</span>
+                                <div class="queue-health-bar"><span class="lime" data-progress="35"></span></div>
+                            </div>
+                            <div class="queue-health-item">
+                                <strong>Pharmacy</strong>
+                                <span>5 waiting &middot; ~8 min</span>
+                                <div class="queue-health-bar"><span class="cyan" data-progress="50"></span></div>
+                            </div>
+                            <div class="queue-health-item">
+                                <strong>Lab tests</strong>
+                                <span>2 waiting &middot; ~20 min</span>
+                                <div class="queue-health-bar"><span class="coral" data-progress="25"></span></div>
+                            </div>
+                            <!-- /DUMMY -->
+                        </div>
+                    </section>
+
+                    <section class="panel-card" id="activity" aria-labelledby="activity-title">
+                        <div class="panel-head">
+                            <div>
+                                <h2 id="activity-title">Recent activity</h2>
+                                <p>Your last counter actions.</p>
+                            </div>
+                            <span class="badge badge-neutral">Today</span>
+                        </div>
+                        <!-- DUMMY activity -->
+                        <div class="activity-list" data-activity-list>
+                            <div class="activity-item">
+                                <span class="activity-icon lime" aria-hidden="true"><i data-lucide="play"></i></span>
+                                <div class="activity-copy">
+                                    <strong>A-041 called to Counter 3</strong>
+                                    <p>Meera Joshi &middot; General OPD</p>
+                                    <time datetime="2026-12-22T14:14">2:14 PM</time>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-icon violet" aria-hidden="true"><i data-lucide="check"></i></span>
+                                <div class="activity-copy">
+                                    <strong>A-040 completed</strong>
+                                    <p>Rahul Verma &middot; 4 min service</p>
+                                    <time datetime="2026-12-22T14:09">2:09 PM</time>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-icon coral" aria-hidden="true"><i data-lucide="skip-forward"></i></span>
+                                <div class="activity-copy">
+                                    <strong>A-039 skipped</strong>
+                                    <p>No-show after two calls</p>
+                                    <time datetime="2026-12-22T14:05">2:05 PM</time>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-icon" aria-hidden="true"><i data-lucide="map-pin"></i></span>
+                                <div class="activity-copy">
+                                    <strong>A-042 checked in</strong>
+                                    <p>Aisha Khan &middot; General OPD</p>
+                                    <time datetime="2026-12-22T14:02">2:02 PM</time>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /DUMMY -->
+                    </section>
+
+                    <section class="help-card" aria-labelledby="staff-help-title">
+                        <span class="help-icon" aria-hidden="true"><i data-lucide="phone"></i></span>
+                        <h3 id="staff-help-title">Counter support</h3>
+                        <p>Queue stuck or a customer needs help? Reach the floor supervisor.</p>
+                        <button class="btn" type="button" data-toast="Supervisor line is ringing. (Demo only)">
+                            Call supervisor
+                            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                        </button>
+                    </section>
+                </aside>
+            </div>
+        </main>
+
+        <div th:replace="~{fragments/footer :: footerMini}"></div>
+    </div>
+</div>
+
+<nav th:replace="~{fragments/mobile-dock :: dock(role='staff', active='panel')}"></nav>
+
+<th:block th:replace="~{fragments/head :: scripts}"></th:block>
+</body>
+</html>

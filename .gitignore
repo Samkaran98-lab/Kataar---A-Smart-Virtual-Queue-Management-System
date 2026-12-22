@@ -1,0 +1,27 @@
+# Build output
+target/
+*.class
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+.factorypath
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# Node tooling used for local checks
+node_modules/
+package-lock.json

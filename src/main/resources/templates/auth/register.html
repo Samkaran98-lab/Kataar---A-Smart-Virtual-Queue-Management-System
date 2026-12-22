@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(title='Create an account - Kataar', description='Create your free Kataar account and join virtual queues from anywhere.')}"></head>
+<body class="auth-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="auth-shell">
+    <aside class="auth-aside" aria-label="About Kataar">
+        <a href="/" class="brand brand-light" th:href="@{/}" aria-label="Kataar home">
+            <span class="brand-mark" aria-hidden="true"><i data-lucide="ticket"></i></span>
+            <span class="brand-name">kataar<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="auth-aside-copy">
+            <span class="eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                Join Kataar
+            </span>
+            <h1>The line<br><span class="marker">ends here.</span></h1>
+            <p>Create a free account, book your first token and spend the wait on something that actually matters.</p>
+            <ul class="auth-benefits">
+                <li><i data-lucide="ticket" aria-hidden="true"></i> Book and track tokens from any device</li>
+                <li><i data-lucide="accessibility" aria-hidden="true"></i> Request priority when you need it</li>
+                <li><i data-lucide="bell" aria-hidden="true"></i> Get alerts before your turn, not after</li>
+            </ul>
+        </div>
+
+        <!-- DUMMY testimonial -->
+        <blockquote class="auth-testimonial">
+            <p>&ldquo;Signing up took less time than tying my shoes. Two taps later I had a token and a coffee in hand.&rdquo;</p>
+            <footer>
+                <span class="avatar avatar-sm avatar-cyan" aria-hidden="true">RM</span>
+                <span><strong>Rohan Mehta</strong> Customer since 2025 &middot; Sample story</span>
+            </footer>
+        </blockquote>
+
+        <div class="auth-aside-foot">
+            <span>&copy; <span data-current-year>2026</span> Kataar</span>
+            <a th:href="@{/}">Back to home</a>
+        </div>
+    </aside>
+
+    <main class="auth-main" id="main">
+        <a href="/" class="brand auth-mobile-brand" th:href="@{/}" aria-label="Kataar home">
+            <span class="brand-mark" aria-hidden="true"><i data-lucide="ticket"></i></span>
+            <span class="brand-name">kataar<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="auth-card">
+            <div class="auth-card-head">
+                <h2>Create your account</h2>
+                <p>Free forever for customers. No card, no app download.</p>
+            </div>
+
+            <div class="form-error" data-form-error role="alert" hidden>
+                <i data-lucide="alert-circle" aria-hidden="true"></i>
+                <span>Please check the highlighted fields. Passwords must match and be at least 8 characters.</span>
+            </div>
+
+            <form th:action="@{/register}" method="post" data-demo-form="register" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="register-name">Full name</label>
+                        <div class="input-wrap">
+                            <i data-lucide="user" aria-hidden="true"></i>
+                            <input class="form-control" id="register-name" name="fullName" type="text"
+                                   placeholder="Aisha Khan" autocomplete="name" minlength="2" required>
+                        </div>
+                        <div class="invalid-feedback">Enter your full name.</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="register-phone">Phone number</label>
+                        <div class="input-wrap">
+                            <i data-lucide="phone" aria-hidden="true"></i>
+                            <input class="form-control" id="register-phone" name="phone" type="tel"
+                                   placeholder="+91 98765 43210" autocomplete="tel" pattern="[+0-9 ()-]{8,20}" required>
+                        </div>
+                        <div class="invalid-feedback">Enter a valid phone number.</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="register-email">Email address</label>
+                    <div class="input-wrap">
+                        <i data-lucide="mail" aria-hidden="true"></i>
+                        <input class="form-control" id="register-email" name="email" type="email"
+                               placeholder="you@example.com" autocomplete="email" required>
+                    </div>
+                    <div class="invalid-feedback">Enter a valid email address.</div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="register-password">Password</label>
+                        <div class="input-wrap">
+                            <i data-lucide="lock" aria-hidden="true"></i>
+                            <input class="form-control has-action" id="register-password" name="password" type="password"
+                                   placeholder="8+ characters" autocomplete="new-password" minlength="8"
+                                   data-password-input required>
+                            <button class="input-action" type="button" data-toggle-password="register-password"
+                                    aria-controls="register-password" aria-label="Show password">
+                                <i data-lucide="eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength" data-password-strength aria-hidden="true">
+                            <span></span><span></span><span></span><span></span>
+                        </div>
+                        <p class="password-strength-label" data-password-label>Use 8+ characters with a number and symbol.</p>
+                        <div class="invalid-feedback">Use at least 8 characters.</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="register-confirm">Confirm password</label>
+                        <div class="input-wrap">
+                            <i data-lucide="lock" aria-hidden="true"></i>
+                            <input class="form-control" id="register-confirm" name="confirmPassword" type="password"
+                                   placeholder="Repeat password" autocomplete="new-password" minlength="8" required>
+                        </div>
+                        <div class="invalid-feedback">Passwords must match.</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input class="form-check-input" id="register-terms" name="terms" type="checkbox" required>
+                        <label class="form-check-label" for="register-terms">
+                            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+                        </label>
+                    </div>
+                    <div class="invalid-feedback">Please accept the terms to continue.</div>
+                </div>
+
+                <button class="btn btn-primary btn-block btn-lg" type="submit">
+                    <span class="btn-label">Create account</span>
+                    <i data-lucide="arrow-right" aria-hidden="true"></i>
+                </button>
+            </form>
+
+            <div class="auth-demo">
+                <i data-lucide="sparkles" aria-hidden="true"></i>
+                <span><strong>Phase 1 preview:</strong> this form validates in the browser and opens the demo dashboard. Nothing is stored or sent.</span>
+            </div>
+
+            <div class="auth-card-foot">
+                Already have an account? <a th:href="@{/login}">Log in</a>
+            </div>
+        </div>
+    </main>
+</div>
+
+<th:block th:replace="~{fragments/head :: scripts}"></th:block>
+</body>
+</html>

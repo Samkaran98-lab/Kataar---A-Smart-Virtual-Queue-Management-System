@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(title='Dashboard - Kataar', description='Track your active token, live queue position and book new services on Kataar.')}"></head>
+<body class="app-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="app-shell">
+    <th:block th:replace="~{fragments/dashboard-sidebar :: sidebar(role='user', active='home')}"></th:block>
+
+    <div class="app-main">
+        <header class="app-topbar">
+            <button class="icon-btn sidebar-toggle" type="button" aria-label="Open navigation"
+                    aria-controls="app-sidebar" aria-expanded="false" data-sidebar-toggle>
+                <i data-lucide="menu" aria-hidden="true"></i>
+            </button>
+            <div class="app-topbar-title">
+                <h1>Overview</h1>
+                <p>Tuesday, 22 December</p>
+            </div>
+            <div class="app-topbar-actions">
+                <div class="topbar-search">
+                    <label class="visually-hidden" for="service-search">Search services</label>
+                    <i data-lucide="search" aria-hidden="true"></i>
+                    <input class="form-control" id="service-search" type="search" placeholder="Search services" data-service-search>
+                </div>
+                <span class="topbar-date"><i data-lucide="calendar" aria-hidden="true"></i> Tue, 22 Dec</span>
+                <a href="#" class="icon-btn" th:href="@{/dashboard#notifications}" aria-label="View notifications">
+                    <i data-lucide="bell" aria-hidden="true"></i>
+                    <span class="icon-dot" data-notification-dot></span>
+                </a>
+                <div class="topbar-user">
+                    <span class="avatar avatar-lime" aria-hidden="true">AK</span>
+                    <span class="topbar-user-meta">
+                        <strong>Aisha Khan</strong>
+                        <small>Customer</small>
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-content" id="main">
+            <div class="page-head">
+                <div class="page-head-copy">
+                    <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Tuesday, 22 December</span>
+                    <h1 class="page-title">Good afternoon, Aisha</h1>
+                    <p class="page-subtitle" data-welcome-subtitle>You have one active token. You are 7th in line at City Care Clinic.</p>
+                </div>
+                <div class="page-head-actions">
+                    <a class="btn btn-outline" th:href="@{/display}">
+                        <i data-lucide="tv" aria-hidden="true"></i>
+                        Live display
+                    </a>
+                    <a class="btn btn-primary" th:href="@{/book-token}">
+                        <i data-lucide="plus" aria-hidden="true"></i>
+                        Book a token
+                    </a>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-main">
+
+                    <!-- Active ticket -->
+                    <section class="demo-region" data-demo-region data-active-ticket-region aria-label="Active ticket">
+                        <div class="demo-normal">
+                            <!-- DUMMY active token -->
+                            <article class="active-ticket">
+                                <div class="ticket-card-head">
+                                    <span class="badge badge-live">
+                                        <span class="status-dot" aria-hidden="true"></span>
+                                        Active token
+                                    </span>
+                                    <span class="ticket-id">#KTR-2481</span>
+                                </div>
+                                <div class="active-ticket-grid">
+                                    <div>
+                                        <span class="ticket-label">Your token</span>
+                                        <div class="token-number">A<span class="token-sep">-</span>042</div>
+                                        <p class="ticket-service"><strong>General OPD</strong> &middot; City Care Clinic &middot; Counter 3</p>
+                                    </div>
+                                    <div class="qr-box">
+                                        <img src="/img/qr-placeholder.svg" th:src="@{/img/qr-placeholder.svg}" alt="QR code placeholder for token A-042" width="108" height="108">
+                                    </div>
+                                </div>
+                                <div class="active-ticket-stats">
+                                    <div>
+                                        <span>Position</span>
+                                        <strong class="lime">#7</strong>
+                                    </div>
+                                    <div>
+                                        <span>People ahead</span>
+                                        <strong>6</strong>
+                                    </div>
+                                    <div>
+                                        <span>Estimated wait</span>
+                                        <strong>~12 min</strong>
+                                    </div>
+                                </div>
+                                <div class="active-ticket-progress">
+                                    <div class="progress-label">
+                                        <span>Queue progress</span>
+                                        <strong>68%</strong>
+                                    </div>
+                                    <div class="progress-track" role="progressbar" aria-label="Queue progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68">
+                                        <div class="progress-fill" data-progress="68"></div>
+                                    </div>
+                                </div>
+                                <div class="ticket-actions">
+                                    <a class="btn btn-white btn-sm" th:href="@{/my-token}">
+                                        <i data-lucide="ticket" aria-hidden="true"></i>
+                                        View token details
+                                    </a>
+                                    <button class="btn btn-outline btn-sm" type="button" data-dialog-open="cancel-token-dialog">
+                                        <i data-lucide="x" aria-hidden="true"></i>
+                                        Cancel token
+                                    </button>
+                                </div>
+                                <p class="active-ticket-note">
+                                    <i data-lucide="bell" aria-hidden="true"></i>
+                                    We will alert you when 3 people are ahead of you.
+                                </p>
+                            </article>
+                            <!-- /DUMMY -->
+                        </div>
+                        <div th:replace="~{fragments/states :: skeleton}"></div>
+                        <div th:replace="~{fragments/states :: empty(icon='ticket', title='No active token', text='You are not in a queue right now. Book a token and we will hold your place while you get on with your day.', actionHref='/book-token', actionLabel='Book a token')}"></div>
+                        <div th:replace="~{fragments/states :: error(title='Could not load your active token', text='We could not refresh your live position. Check your connection and try again.')}"></div>
+                    </section>
+
+                    <!-- Services -->
+                    <section aria-labelledby="services-title">
+                        <div class="content-head">
+                            <div>
+                                <h2 id="services-title">Book another service</h2>
+                                <p>Skip the walk-in queue at City Care Clinic.</p>
+                            </div>
+                            <a class="panel-link" th:href="@{/book-token}">
+                                All services
+                                <i data-lucide="arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+
+                        <!-- DUMMY services -->
+                        <div class="services-grid" data-service-list>
+                            <article class="service-card" data-service-name="general opd consultation doctor">
+                                <div class="service-card-top">
+                                    <span class="service-icon lime" aria-hidden="true"><i data-lucide="stethoscope"></i></span>
+                                    <div>
+                                        <h3>General OPD</h3>
+                                        <div class="service-meta">
+                                            <span><i data-lucide="map-pin" aria-hidden="true"></i> Counter 3</span>
+                                            <span><i data-lucide="users" aria-hidden="true"></i> 8 in queue</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="service-card-foot">
+                                    <span class="service-wait">Wait <strong>~12 min</strong></span>
+                                    <a class="btn btn-primary" th:href="@{/book-token(service='general-opd')}">Book token</a>
+                                </div>
+                            </article>
+
+                            <article class="service-card" data-service-name="billing payments cash counter">
+                                <div class="service-card-top">
+                                    <span class="service-icon" aria-hidden="true"><i data-lucide="credit-card"></i></span>
+                                    <div>
+                                        <h3>Billing &amp; payments</h3>
+                                        <div class="service-meta">
+                                            <span><i data-lucide="map-pin" aria-hidden="true"></i> Counter 1</span>
+                                            <span><i data-lucide="users" aria-hidden="true"></i> 3 in queue</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="service-card-foot">
+                                    <span class="service-wait">Wait <strong>~5 min</strong></span>
+                                    <a class="btn btn-primary" th:href="@{/book-token(service='billing')}">Book token</a>
+                                </div>
+                            </article>
+
+                            <article class="service-card" data-service-name="pharmacy medicines prescription">
+                                <div class="service-card-top">
+                                    <span class="service-icon cyan" aria-hidden="true"><i data-lucide="pill"></i></span>
+                                    <div>
+                                        <h3>Pharmacy</h3>
+                                        <div class="service-meta">
+                                            <span><i data-lucide="map-pin" aria-hidden="true"></i> Ground floor</span>
+                                            <span><i data-lucide="users" aria-hidden="true"></i> 5 in queue</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="service-card-foot">
+                                    <span class="service-wait">Wait <strong>~8 min</strong></span>
+                                    <a class="btn btn-primary" th:href="@{/book-token(service='pharmacy')}">Book token</a>
+                                </div>
+                            </article>
+
+                            <article class="service-card" data-service-name="lab tests diagnostics blood sample">
+                                <div class="service-card-top">
+                                    <span class="service-icon coral" aria-hidden="true"><i data-lucide="flask-conical"></i></span>
+                                    <div>
+                                        <h3>Lab tests</h3>
+                                        <div class="service-meta">
+                                            <span><i data-lucide="map-pin" aria-hidden="true"></i> First floor</span>
+                                            <span><i data-lucide="clock" aria-hidden="true"></i> Closes 6 PM</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="service-card-foot">
+                                    <span class="service-wait">Wait <strong>~20 min</strong></span>
+                                    <a class="btn btn-primary" th:href="@{/book-token(service='lab-tests')}">Book token</a>
+                                </div>
+                            </article>
+                        </div>
+                        <!-- /DUMMY -->
+                        <div class="empty-inline" data-service-empty hidden>
+                            <i data-lucide="search-x" aria-hidden="true"></i>
+                            <span>No services match that search. Try &ldquo;OPD&rdquo;, &ldquo;pharmacy&rdquo; or &ldquo;billing&rdquo;.</span>
+                        </div>
+                    </section>
+
+                    <!-- History -->
+                    <section class="panel-card" aria-labelledby="history-title">
+                        <div class="panel-head">
+                            <div>
+                                <h2 id="history-title">Recent history</h2>
+                                <p>Your last tokens at City Care Clinic.</p>
+                            </div>
+                            <span class="badge badge-neutral">Sample data</span>
+                        </div>
+                        <section class="data-table-wrap" aria-label="Recent token history" tabindex="0">
+                            <!-- DUMMY token history -->
+                            <table class="data-table">
+                                <thead>
+                                <tr>
+                                    <th scope="col">Token</th>
+                                    <th scope="col">Service</th>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Total wait</th>
+                                    <th scope="col">Status</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <td class="token-cell">A-039</td>
+                                    <td>
+                                        <span class="table-service">
+                                            <span class="table-service-icon" aria-hidden="true"><i data-lucide="stethoscope"></i></span>
+                                            General OPD
+                                        </span>
+                                    </td>
+                                    <td class="muted-cell">18 Dec 2026</td>
+                                    <td class="muted-cell">14 min</td>
+                                    <td><span class="badge badge-soft-lime">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="token-cell">B-014</td>
+                                    <td>
+                                        <span class="table-service">
+                                            <span class="table-service-icon" aria-hidden="true"><i data-lucide="pill"></i></span>
+                                            Pharmacy
+                                        </span>
+                                    </td>
+                                    <td class="muted-cell">10 Dec 2026</td>
+                                    <td class="muted-cell">7 min</td>
+                                    <td><span class="badge badge-soft-lime">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="token-cell">A-028</td>
+                                    <td>
+                                        <span class="table-service">
+                                            <span class="table-service-icon" aria-hidden="true"><i data-lucide="stethoscope"></i></span>
+                                            General OPD
+                                        </span>
+                                    </td>
+                                    <td class="muted-cell">29 Nov 2026</td>
+                                    <td class="muted-cell">&mdash;</td>
+                                    <td><span class="badge badge-coral">Cancelled</span></td>
+                                </tr>
+                                </tbody>
+                            </table>
+                            <!-- /DUMMY -->
+                        </section>
+                    </section>
+                </div>
+
+                <!-- Right rail -->
+                <aside class="dashboard-rail" aria-label="Updates and support">
+                    <section class="panel-card" id="notifications" aria-labelledby="notifications-title">
+                        <div class="panel-head">
+                            <div>
+                                <h2 id="notifications-title">Notifications</h2>
+                                <p><span data-unread-count>2</span> unread updates</p>
+                            </div>
+                            <button class="panel-link" type="button" data-mark-read>Mark all read</button>
+                        </div>
+                        <!-- DUMMY notifications -->
+                        <div class="notification-list" data-notification-list>
+                            <article class="notification-item" data-notification>
+                                <span class="notification-icon lime" aria-hidden="true"><i data-lucide="bell"></i></span>
+                                <div class="notification-copy">
+                                    <strong>Your turn is getting close</strong>
+                                    <p>Only 3 people ahead of you at General OPD. Start heading to City Care Clinic.</p>
+                                    <time datetime="2026-12-22T14:12">2 min ago</time>
+                                </div>
+                                <span class="notification-dot"><span class="visually-hidden">Unread</span></span>
+                            </article>
+                            <article class="notification-item" data-notification>
+                                <span class="notification-icon" aria-hidden="true"><i data-lucide="ticket"></i></span>
+                                <div class="notification-copy">
+                                    <strong>Token confirmed</strong>
+                                    <p>Your token A-042 is confirmed for today at 2:30 PM.</p>
+                                    <time datetime="2026-12-22T13:46">28 min ago</time>
+                                </div>
+                                <span class="notification-dot"><span class="visually-hidden">Unread</span></span>
+                            </article>
+                            <article class="notification-item" data-notification>
+                                <span class="notification-icon cyan" aria-hidden="true"><i data-lucide="accessibility"></i></span>
+                                <div class="notification-copy">
+                                    <strong>Priority access available</strong>
+                                    <p>Need to be seen sooner? Ask the front desk about priority tokens.</p>
+                                    <time datetime="2026-12-22T13:10">1 hr ago</time>
+                                </div>
+                            </article>
+                        </div>
+                        <!-- /DUMMY -->
+                        <div class="empty-inline" data-notifications-empty hidden>
+                            <i data-lucide="bell-off" aria-hidden="true"></i>
+                            <span>You are all caught up. New updates about your token will appear here.</span>
+                        </div>
+                    </section>
+
+                    <section class="help-card" aria-labelledby="help-title">
+                        <span class="help-icon" aria-hidden="true"><i data-lucide="life-buoy"></i></span>
+                        <h3 id="help-title">Need a hand at the counter?</h3>
+                        <p>Our support team can help with bookings, priority requests and cancellations.</p>
+                        <button class="btn" type="button" data-toast="Support chat is coming in a later phase.">
+                            Chat with support
+                            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                        </button>
+                    </section>
+                </aside>
+            </div>
+        </main>
+
+        <div th:replace="~{fragments/footer :: footerMini}"></div>
+    </div>
+</div>
+
+<nav th:replace="~{fragments/mobile-dock :: dock(role='user', active='home')}"></nav>
+
+<dialog class="app-dialog" id="cancel-token-dialog" aria-labelledby="cancel-token-title">
+    <div class="dialog-head">
+        <span class="dialog-icon" aria-hidden="true"><i data-lucide="alert-triangle"></i></span>
+        <button class="dialog-close" type="button" data-dialog-close aria-label="Close dialog">
+            <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+    </div>
+    <div class="dialog-body">
+        <h2 id="cancel-token-title">Cancel token A-042?</h2>
+        <p>You will lose your place in the General OPD queue. You can always book a new token later.</p>
+    </div>
+    <div class="dialog-actions">
+        <button class="btn btn-outline" type="button" data-dialog-close>Keep my token</button>
+        <button class="btn btn-coral" type="button" data-cancel-token data-dialog-close>Yes, cancel token</button>
+    </div>
+</dialog>
+
+<th:block th:replace="~{fragments/head :: scripts}"></th:block>
+</body>
+</html>

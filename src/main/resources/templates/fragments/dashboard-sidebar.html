@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<th:block th:fragment="sidebar(role, active)">
+    <aside class="app-sidebar" id="app-sidebar" data-sidebar aria-label="Dashboard navigation">
+        <div class="sidebar-head">
+            <a href="/" class="brand brand-light" th:href="@{/}" aria-label="Kataar home">
+                <span class="brand-mark" aria-hidden="true"><i data-lucide="ticket"></i></span>
+                <span class="brand-name">kataar<span class="brand-dot">.</span></span>
+            </a>
+            <button class="sidebar-close" type="button" aria-label="Close navigation" data-sidebar-close>
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <div class="sidebar-workspace">
+            <span class="sidebar-label">Workspace</span>
+            <div class="workspace-chip">
+                <span class="workspace-logo" aria-hidden="true">
+                    <i data-lucide="building-2"></i>
+                </span>
+                <span>
+                    <strong th:text="${role == 'admin' ? 'Kataar HQ' : (role == 'staff' ? 'City Care Clinic' : 'City Care Clinic')}">City Care Clinic</strong>
+                    <small th:text="${role == 'admin' ? 'Operations' : (role == 'staff' ? 'Counter 3' : 'General OPD')}">General OPD</small>
+                </span>
+                <i data-lucide="chevrons-up-down" class="workspace-chevron"></i>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Primary dashboard navigation">
+            <th:block th:if="${role == 'user'}">
+                <span class="sidebar-label">My queue</span>
+                <a class="sidebar-link" th:classappend="${active == 'home'} ? ' is-active' : ''"
+                   th:href="@{/dashboard}" th:attr="aria-current=${active == 'home'} ? 'page' : null">
+                    <i data-lucide="layout-dashboard"></i><span>Overview</span>
+                </a>
+                <a class="sidebar-link" th:classappend="${active == 'book'} ? ' is-active' : ''"
+                   th:href="@{/book-token}" th:attr="aria-current=${active == 'book'} ? 'page' : null">
+                    <i data-lucide="ticket-plus"></i><span>Book a token</span>
+                </a>
+                <a class="sidebar-link" th:classappend="${active == 'token'} ? ' is-active' : ''"
+                   th:href="@{/my-token}" th:attr="aria-current=${active == 'token'} ? 'page' : null">
+                    <i data-lucide="ticket"></i><span>My token</span>
+                    <span class="sidebar-count">A-042</span>
+                </a>
+                <a class="sidebar-link" th:classappend="${active == 'services'} ? ' is-active' : ''"
+                   th:href="@{/dashboard#services}">
+                    <i data-lucide="stethoscope"></i><span>Services</span>
+                </a>
+                <a class="sidebar-link" th:href="@{/display}">
+                    <i data-lucide="tv"></i><span>Live display</span>
+                </a>
+            </th:block>
+
+            <th:block th:if="${role == 'staff'}">
+                <span class="sidebar-label">Counter</span>
+                <a class="sidebar-link" th:classappend="${active == 'panel'} ? ' is-active' : ''"
+                   th:href="@{/staff}" th:attr="aria-current=${active == 'panel'} ? 'page' : null">
+                    <i data-lucide="monitor-play"></i><span>Staff panel</span>
+                </a>
+                <a class="sidebar-link" th:classappend="${active == 'queue'} ? ' is-active' : ''"
+                   th:href="@{/staff#queue}" th:attr="aria-current=${active == 'queue'} ? 'page' : null">
+                    <i data-lucide="list-ordered"></i><span>Live queue</span>
+                    <span class="sidebar-count">8</span>
+                </a>
+                <a class="sidebar-link" th:classappend="${active == 'display'} ? ' is-active' : ''"
+                   th:href="@{/display}" th:attr="aria-current=${active == 'display'} ? 'page' : null">
+                    <i data-lucide="tv"></i><span>Display board</span>
+                </a>
+                <a class="sidebar-link" th:href="@{/staff#activity}">
+                    <i data-lucide="history"></i><span>Recent activity</span>
+                </a>
+            </th:block>
+
+            <th:block th:if="${role == 'admin'}">
+                <span class="sidebar-label">Operations</span>
+                <a class="sidebar-link" th:classappend="${active == 'overview'} ? ' is-active' : ''"
+                   th:href="@{/admin}" th:attr="aria-current=${active == 'overview'} ? 'page' : null">
+                    <i data-lucide="layout-dashboard"></i><span>Overview</span>
+                </a>
+                <a class="sidebar-link" th:classappend="${active == 'staff'} ? ' is-active' : ''"
+                   th:href="@{/staff}" th:attr="aria-current=${active == 'staff'} ? 'page' : null">
+                    <i data-lucide="users"></i><span>Staff panel</span>
+                </a>
+                <a class="sidebar-link" th:classappend="${active == 'display'} ? ' is-active' : ''"
+                   th:href="@{/display}" th:attr="aria-current=${active == 'display'} ? 'page' : null">
+                    <i data-lucide="tv"></i><span>Live display</span>
+                </a>
+                <a class="sidebar-link" th:classappend="${active == 'analytics'} ? ' is-active' : ''"
+                   th:href="@{/admin#analytics}" th:attr="aria-current=${active == 'analytics'} ? 'page' : null">
+                    <i data-lucide="bar-chart-3"></i><span>Analytics</span>
+                </a>
+                <a class="sidebar-link" th:href="@{/admin#queues}">
+                    <i data-lucide="layers"></i><span>Queues</span>
+                </a>
+            </th:block>
+
+            <span class="sidebar-label sidebar-label-spaced">Account</span>
+            <a class="sidebar-link" href="#">
+                <i data-lucide="settings"></i><span>Settings</span>
+            </a>
+            <a class="sidebar-link" th:href="@{/}">
+                <i data-lucide="globe"></i><span>Back to site</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-help">
+            <span class="sidebar-help-icon" aria-hidden="true"><i data-lucide="life-buoy"></i></span>
+            <strong>Need a hand?</strong>
+            <p>Our support team replies in under 5 minutes.</p>
+            <a href="#">Open help centre <i data-lucide="arrow-up-right"></i></a>
+        </div>
+
+        <div class="sidebar-user">
+            <span class="avatar avatar-lime" th:text="${role == 'admin' ? 'PN' : (role == 'staff' ? 'RM' : 'AK')}">AK</span>
+            <span class="sidebar-user-meta">
+                <strong th:text="${role == 'admin' ? 'Priya Nair' : (role == 'staff' ? 'Rohan Mehta' : 'Aisha Khan')}">Aisha Khan</strong>
+                <small th:text="${role == 'admin' ? 'Administrator' : (role == 'staff' ? 'Counter staff' : 'Customer')}">Customer</small>
+            </span>
+            <a href="/" th:href="@{/login}" class="sidebar-logout" aria-label="Log out"><i data-lucide="log-out"></i></a>
+        </div>
+    </aside>
+    <div class="sidebar-backdrop" data-sidebar-backdrop aria-hidden="true"></div>
+</th:block>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<nav th:fragment="dock(role, active)" class="mobile-dock" aria-label="Mobile dashboard navigation">
+    <th:block th:if="${role == 'user'}">
+        <a th:href="@{/dashboard}" class="dock-link" th:classappend="${active == 'home'} ? ' is-active' : ''">
+            <i data-lucide="home"></i><span>Home</span>
+        </a>
+        <a th:href="@{/book-token}" class="dock-link" th:classappend="${active == 'book'} ? ' is-active' : ''">
+            <i data-lucide="ticket-plus"></i><span>Book</span>
+        </a>
+        <a th:href="@{/my-token}" class="dock-link" th:classappend="${active == 'token'} ? ' is-active' : ''">
+            <i data-lucide="ticket"></i><span>My token</span>
+        </a>
+        <a th:href="@{/display}" class="dock-link" th:classappend="${active == 'display'} ? ' is-active' : ''">
+            <i data-lucide="tv"></i><span>Display</span>
+        </a>
+    </th:block>
+
+    <th:block th:if="${role == 'staff'}">
+        <a th:href="@{/staff}" class="dock-link" th:classappend="${active == 'panel'} ? ' is-active' : ''">
+            <i data-lucide="monitor-play"></i><span>Panel</span>
+        </a>
+        <a th:href="@{/staff#queue}" class="dock-link" th:classappend="${active == 'queue'} ? ' is-active' : ''">
+            <i data-lucide="list-ordered"></i><span>Queue</span>
+        </a>
+        <a th:href="@{/display}" class="dock-link" th:classappend="${active == 'display'} ? ' is-active' : ''">
+            <i data-lucide="tv"></i><span>Display</span>
+        </a>
+        <a th:href="@{/}" class="dock-link">
+            <i data-lucide="globe"></i><span>Site</span>
+        </a>
+    </th:block>
+
+    <th:block th:if="${role == 'admin'}">
+        <a th:href="@{/admin}" class="dock-link" th:classappend="${active == 'overview'} ? ' is-active' : ''">
+            <i data-lucide="layout-dashboard"></i><span>Overview</span>
+        </a>
+        <a th:href="@{/staff}" class="dock-link" th:classappend="${active == 'staff'} ? ' is-active' : ''">
+            <i data-lucide="users"></i><span>Staff</span>
+        </a>
+        <a th:href="@{/display}" class="dock-link" th:classappend="${active == 'display'} ? ' is-active' : ''">
+            <i data-lucide="tv"></i><span>Display</span>
+        </a>
+        <a th:href="@{/}" class="dock-link">
+            <i data-lucide="globe"></i><span>Site</span>
+        </a>
+    </th:block>
+</nav>
+
+</body>
+</html>

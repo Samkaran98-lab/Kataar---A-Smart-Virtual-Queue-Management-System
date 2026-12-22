@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title, description)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <title th:text="${title}">Kataar - Find a Store</title>
+    <meta name="description" th:content="${description}">
+    <link rel="icon" type="image/svg+xml" th:href="@{/img/favicon.svg}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}" aria-label="Kataar home">
+            <span class="brand-mark" aria-hidden="true"><i data-lucide"style="font-size:1.5rem"></i></span>
+            <span class="brand-name">Kataar</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarnav" aria-controls="navbarnav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarnav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/dashboard}">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/stores}">Stores</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/my-token}">My Token</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i data-lucide="person" aria-hidden="true"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" th:href="@{/profile}">Profile</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" th:href="@{/logout}">Log out</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="pt-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <div class="card p-4 p-md-5">
+                    <h2 class="card-title mb-4">Find a Store</h2>
+
+                    <form class="row g-3" th:action@{/stores/search}" method="get">
+                        <div class="col-md-6">
+                            <label class="form-label small mb-1">Category</label>
+                            <select class="form-select" name="category">
+                                <option value="" selected>All categories</option>
+                                <option>Salon</option>
+                                <option>Restaurant</option>
+                                <option>Bank</option>
+                                <option>Retail</option>
+                                <option>Government Office</option>
+                                <option>College</option>
+                                <option>Clinic</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small mb-1">City</label>
+                            <input type="text" class="form-control" name="city" placeholder="Any city">
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-primary w-100">Search Stores</button>
+                        </div>
+                    </form>
+
+                    <div class="mt-4">
+                        <h5 class="text-uppercase small mb-3">Stores</h5>
+                        <div class="row g-3">
+                                            <!-- DUMMY stores start -->
+                                            <div class="col-12 col-sm-6 col-md-4">
+                                                <div class="card h-100 store-card" th:each="store : ${stores}">
+                                                    <div class="card-body">
+                                                        <h5 class="card-title"><a th:href="@{/store/{id}(id=${store.id})}" th:text="${store.name}">City Care Clinic</a></h5>
+                                                        <p class="card-text small text-muted" th:text="${store.address} + ', ' + ${store.city}">123 Main St, Springfield</p>
+                                                        <p class="card-text small" th:text="${store.category}">Category: Other</p>
+                                                        <p class="card-text small" th:text="${store.status}">Status: Approved</p>
+                                                        <a th:href="@{/store/{id}(id=${store.id})}" class="stretched-link"></a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- DUMMY stores end -->
+                                        </div>
+
+                                        <div class="text-center mt-3">
+                                            <!-- DUMMY: No stores match your criteria. Try different categories or cities. -->
+                                            <p class="text-muted small m-0">No stores match your criteria. Try different categories or cities.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="my-5 pt-5 border-top">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-md-6 text-center text-md-start">
+                <span>Kataar &middot; Skip the line. Own your time.</span>
+            </div>
+            <div class="col-12 col-md-6 text-center text-md-end">
+                <span>&copy; 2026 Kataar Virtual Queue System</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/app.js}" defer></script>
+</body>
+</html>

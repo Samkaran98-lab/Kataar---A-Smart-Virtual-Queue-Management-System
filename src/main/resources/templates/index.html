@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(title='Kataar - Skip the line. Own your time.', description='Kataar is a virtual queue management system. Book a token online, track your position live and arrive when your turn is near.')}"></head>
+<body class="landing-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header th:replace="~{fragments/navbar :: navbar}"></header>
+
+<main id="main" class="site-main">
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-inner">
+            <div class="hero-copy">
+                <span class="eyebrow">
+                    <span class="eyebrow-dot" aria-hidden="true"></span>
+                    Virtual queues, real time back
+                </span>
+                <h1 class="hero-title" id="hero-title">
+                    <span>Skip the line.</span>
+                    <span class="marker">Own your time.</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Book a token from anywhere, watch your place move in real time,
+                    and walk in only when your turn is close. No crowded waiting rooms.
+                    No guessing.
+                </p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary btn-lg" th:href="@{/register}">
+                        Join a Queue
+                        <i data-lucide="arrow-right" aria-hidden="true"></i>
+                    </a>
+                    <a class="btn btn-outline btn-lg" th:href="@{/#features}">
+                        <i data-lucide="play" aria-hidden="true"></i>
+                        Explore Features
+                    </a>
+                </div>
+                <div class="hero-meta">
+                    <span><i data-lucide="check" aria-hidden="true"></i> Free to join</span>
+                    <span><i data-lucide="check" aria-hidden="true"></i> No app download</span>
+                    <span><i data-lucide="check" aria-hidden="true"></i> Live updates</span>
+                </div>
+                <div class="hero-proof">
+                    <div class="hero-proof-avatars" aria-hidden="true">
+                        <span class="avatar avatar-sm avatar-lime">AK</span>
+                        <span class="avatar avatar-sm avatar-cyan">RM</span>
+                        <span class="avatar avatar-sm avatar-coral">PN</span>
+                        <span class="avatar avatar-sm">JS</span>
+                    </div>
+                    <p><strong>12,000+ people</strong> skipped the line this month</p>
+                    <span class="badge badge-neutral">Sample</span>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="demo-region" data-demo-region>
+                    <div class="demo-normal">
+                        <!-- DUMMY ticket preview -->
+                        <div class="hero-ticket">
+                            <div class="ticket-head">
+                                <span class="badge badge-live">
+                                    <span class="status-dot" aria-hidden="true"></span>
+                                    Live queue
+                                </span>
+                                <span class="ticket-id">#KTR-2481</span>
+                            </div>
+                            <div class="ticket-body">
+                                <div>
+                                    <span class="ticket-label">Your token</span>
+                                    <div class="token-number">A<span class="token-sep">-</span>042</div>
+                                    <p class="ticket-service"><strong>General OPD</strong> &middot; City Care Clinic</p>
+                                </div>
+                                <div class="qr-box">
+                                    <img src="/img/qr-placeholder.svg" th:src="@{/img/qr-placeholder.svg}" alt="QR code placeholder for token A-042" width="102" height="102">
+                                </div>
+                            </div>
+                            <div class="ticket-stats">
+                                <div>
+                                    <span>Now serving</span>
+                                    <strong>A-036</strong>
+                                </div>
+                                <div>
+                                    <span>People ahead</span>
+                                    <strong>6</strong>
+                                </div>
+                                <div>
+                                    <span>Est. wait</span>
+                                    <strong>12 min</strong>
+                                </div>
+                            </div>
+                            <div class="ticket-progress">
+                                <div class="progress-label">
+                                    <span>Queue progress</span>
+                                    <strong>68%</strong>
+                                </div>
+                                <div class="progress-track" role="progressbar" aria-label="Queue progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68">
+                                    <div class="progress-fill" data-progress="68"></div>
+                                </div>
+                            </div>
+                            <div class="ticket-foot">
+                                <i data-lucide="bell" aria-hidden="true"></i>
+                                We will nudge you 10 minutes before your turn.
+                            </div>
+                        </div>
+                        <!-- /DUMMY -->
+                        <div class="float-chip float-chip-live" aria-hidden="true">
+                            <span class="status-dot"></span>
+                            <span>Position updated<small>just now</small></span>
+                        </div>
+                        <div class="float-chip float-chip-wait" aria-hidden="true">
+                            <span class="chip-icon"><i data-lucide="timer"></i></span>
+                            <span>12 min<small>estimated wait</small></span>
+                        </div>
+                    </div>
+                    <div th:replace="~{fragments/states :: skeleton}"></div>
+                    <div th:replace="~{fragments/states :: empty(icon='ticket', title='No live queues right now', text='There is nothing to preview at this location yet. Book a token to start a queue.', actionHref='/book-token', actionLabel='Book a token')}"></div>
+                    <div th:replace="~{fragments/states :: error(title='Live queue unavailable', text='We could not refresh the queue preview. Check your connection and try again.')}"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section how-section" id="how-it-works" aria-labelledby="how-title">
+        <div class="container">
+            <div class="section-head center">
+                <span class="section-kicker">How it works</span>
+                <h2 id="how-title">Three steps to a shorter wait</h2>
+                <p>Kataar turns a crowded room into a calm, live queue you can carry in your pocket.</p>
+            </div>
+            <div class="steps-grid">
+                <article class="step-card">
+                    <span class="step-number" aria-hidden="true">01</span>
+                    <span class="step-icon" aria-hidden="true"><i data-lucide="map-pin"></i></span>
+                    <h3>Find a service</h3>
+                    <p>Pick the clinic, bank or counter you need. See live queue lengths and wait times before you commit.</p>
+                    <span class="step-tag">Explore nearby queues</span>
+                </article>
+                <article class="step-card">
+                    <span class="step-number" aria-hidden="true">02</span>
+                    <span class="step-icon" aria-hidden="true"><i data-lucide="calendar-check"></i></span>
+                    <h3>Book your token</h3>
+                    <p>Choose a service, add priority if you need it, and get a token instantly. Your place is held for you.</p>
+                    <span class="step-tag">Takes under 30 seconds</span>
+                </article>
+                <article class="step-card">
+                    <span class="step-number" aria-hidden="true">03</span>
+                    <span class="step-icon" aria-hidden="true"><i data-lucide="bell-ring"></i></span>
+                    <h3>Arrive when it is close</h3>
+                    <p>Track your position live. We nudge you before your turn so you can spend the wait doing something better.</p>
+                    <span class="step-tag">Arrive right on time</span>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section features-section" id="features" aria-labelledby="features-title">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-kicker">Features</span>
+                <h2 id="features-title">Everything a modern queue should be</h2>
+                <p>Built for people in a hurry and teams managing the flow. Simple on the surface, precise underneath.</p>
+            </div>
+            <div class="features-grid">
+                <article class="feature-card">
+                    <span class="feature-icon" aria-hidden="true"><i data-lucide="activity"></i></span>
+                    <h3>Live position tracking</h3>
+                    <p>Watch your place move in real time. The queue updates automatically, so there is no need to refresh.</p>
+                    <span class="feature-tag"><i data-lucide="zap" aria-hidden="true"></i> Updates in seconds</span>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon violet" aria-hidden="true"><i data-lucide="bell"></i></span>
+                    <h3>Smart turn alerts</h3>
+                    <p>Get a gentle nudge when you are next. Choose push, email or SMS and leave the waiting room behind.</p>
+                    <span class="feature-tag"><i data-lucide="zap" aria-hidden="true"></i> Never miss your turn</span>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon coral" aria-hidden="true"><i data-lucide="accessibility"></i></span>
+                    <h3>Priority when it matters</h3>
+                    <p>Seniors, parents with infants and people who need extra support can request priority access.</p>
+                    <span class="feature-tag"><i data-lucide="heart-pulse" aria-hidden="true"></i> Fair by design</span>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon cyan" aria-hidden="true"><i data-lucide="qr-code"></i></span>
+                    <h3>QR check-in</h3>
+                    <p>Scan at the counter to confirm arrival. No paper slips, no lost tokens, no arguments at the door.</p>
+                    <span class="feature-tag"><i data-lucide="zap" aria-hidden="true"></i> Contactless and quick</span>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon dark" aria-hidden="true"><i data-lucide="users"></i></span>
+                    <h3>Walk-in friendly</h3>
+                    <p>No smartphone? Staff can book a token at the desk. Everyone joins the same fair virtual queue.</p>
+                    <span class="feature-tag"><i data-lucide="zap" aria-hidden="true"></i> Accessible to all</span>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon" aria-hidden="true"><i data-lucide="shield-check"></i></span>
+                    <h3>Privacy first</h3>
+                    <p>Share only what the service needs. Your queue history stays private and can be cleared anytime.</p>
+                    <span class="feature-tag"><i data-lucide="zap" aria-hidden="true"></i> You stay in control</span>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="section benefits-section" id="benefits" aria-labelledby="benefits-title">
+        <div class="container benefits-grid">
+            <div>
+                <span class="section-kicker">Why Kataar</span>
+                <h2 id="benefits-title" class="mt-3">Waiting rooms should not eat your day</h2>
+                <p class="text-muted mt-2">The average in-person wait is 42 minutes. Kataar gives most of that time back to you, without asking the staff to work faster.</p>
+                <div class="benefit-list">
+                    <div class="benefit-item">
+                        <span class="benefit-check" aria-hidden="true"><i data-lucide="check"></i></span>
+                        <div>
+                            <h3>Spend the wait how you want</h3>
+                            <p>Work, grab a coffee or pick up the kids. Your position comes with you.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-check" aria-hidden="true"><i data-lucide="check"></i></span>
+                        <div>
+                            <h3>Fewer crowded rooms</h3>
+                            <p>Only people whose turn is close are on site, which keeps everyone safer and calmer.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-check" aria-hidden="true"><i data-lucide="check"></i></span>
+                        <div>
+                            <h3>A fairer line for everyone</h3>
+                            <p>Transparent positions and clear priority rules mean no cutting and no confusion.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-check" aria-hidden="true"><i data-lucide="check"></i></span>
+                        <div>
+                            <h3>Happier staff, smoother counters</h3>
+                            <p>One tap to call, skip or complete. Staff see exactly who is next.</p>
+                        </div>
+                    </div>
+                </div>
+                <a class="btn btn-dark mt-4" th:href="@{/register}">
+                    Start your first queue
+                    <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                </a>
+            </div>
+            <div class="benefit-visual">
+                <div class="benefit-board">
+                    <div class="benefit-board-head">
+                        <div>
+                            <h3>General OPD</h3>
+                            <p>City Care Clinic &middot; Counter 3</p>
+                        </div>
+                        <span class="badge badge-live"><span class="status-dot" aria-hidden="true"></span> Live</span>
+                    </div>
+                    <div class="mini-queue">
+                        <div class="mini-queue-row">
+                            <span class="mini-queue-token">A-036</span>
+                            <span class="mini-queue-meta"><strong>Now serving</strong><small>Estimated 2 min</small></span>
+                            <span class="mini-queue-time">Serving</span>
+                        </div>
+                        <div class="mini-queue-row">
+                            <span class="mini-queue-token">A-037</span>
+                            <span class="mini-queue-meta"><strong>Next up</strong><small>General consultation</small></span>
+                            <span class="mini-queue-time">~4 min</span>
+                        </div>
+                        <div class="mini-queue-row">
+                            <span class="mini-queue-token">A-038</span>
+                            <span class="mini-queue-meta"><strong>In queue</strong><small>General consultation</small></span>
+                            <span class="mini-queue-time">~7 min</span>
+                        </div>
+                        <div class="mini-queue-row is-you">
+                            <span class="mini-queue-token">A-042</span>
+                            <span class="mini-queue-meta"><strong>You</strong><small>We will alert you at A-040</small></span>
+                            <span class="mini-queue-time">~12 min</span>
+                        </div>
+                    </div>
+                    <div class="benefit-note">
+                        <i data-lucide="bell" aria-hidden="true"></i>
+                        Your phone buzzes when you are 10 minutes away. No more hovering by the door.
+                    </div>
+                </div>
+                <div class="benefit-float" aria-hidden="true">
+                    <span><i data-lucide="trending-down"></i></span>
+                    <div>Position improved<small>7 places in 18 min</small></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics (sample content) -->
+    <section class="section stats-section" aria-labelledby="stats-title">
+        <div class="container">
+            <div class="stats-band">
+                <div class="stats-head">
+                    <h2 id="stats-title">The quiet impact of not waiting in line</h2>
+                    <span class="badge"><i data-lucide="info" aria-hidden="true"></i> Sample content</span>
+                </div>
+                <!-- DUMMY statistics -->
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value"><span data-counter="12000">12,000</span><small>+</small></div>
+                        <p class="stat-label">People who joined a virtual queue this month</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value"><span data-counter="98">98</span><small>%</small></div>
+                        <p class="stat-label">Would choose a Kataar queue again</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value"><span data-counter="42">42</span><small>min</small></div>
+                        <p class="stat-label">Average time returned to a customer</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value"><span data-counter="120">120</span><small>+</small></div>
+                        <p class="stat-label">Clinics, banks and service desks onboarded</p>
+                    </div>
+                </div>
+                <!-- /DUMMY -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials (sample content) -->
+    <section class="section testimonials-section" id="testimonials" aria-labelledby="testimonials-title">
+        <div class="container">
+            <div class="section-head center">
+                <span class="section-kicker">Customer stories</span>
+                <h2 id="testimonials-title">Small waits. Big relief.</h2>
+                <p>Sample stories that show what a calmer queue feels like in real life.</p>
+            </div>
+            <!-- DUMMY testimonials -->
+            <div class="testimonials-grid">
+                <article class="testimonial-card">
+                    <div class="testimonial-stars" role="img" aria-label="5 out of 5 stars">
+                        <i data-lucide="star" aria-hidden="true"></i>
+                        <i data-lucide="star" aria-hidden="true"></i>
+                        <i data-lucide="star" aria-hidden="true"></i>
+                        <i data-lucide="star" aria-hidden="true"></i>
+                        <i data-lucide="star" aria-hidden="true"></i>
+                    </div>
+                    <p class="testimonial-quote">&ldquo;I booked from the bus, got a coffee, and walked in exactly when my token was called. I did not sit in that waiting room once.&rdquo;</p>
+                    <div class="testimonial-person">
+                        <span class="avatar avatar-lime" aria-hidden="true">AK</span>
+                        <div>
+                            <strong>Aisha Khan</strong>
+                            <small>Patient, City Care Clinic</small>
+                        </div>
+                    </div>
+                </article>
+                <article class="testimonial-card">
+                    <div class="testimonial-stars" role="img" aria-label="5 out of 5 stars">
+                        <i data-lucide="star" aria-hidden="true"></i>
+                        <i data-lucide="star" aria-hidden="true"></i>
+                        <i data-lucide="star" aria-hidden="true"></i>
+                        <i data-lucide="star" aria-hidden="true"></i>
+                        <i data-lucide="star" aria-hidden="true"></i>
+                    </div>
+                    <p class="testimonial-quote">&ldquo;Our front desk used to be chaos at 9am. Now we call the next token and everyone already knows when to arrive.&rdquo;</p>
+                    <div class="testimonial-person">
+                        <span class="avatar avatar-cyan" aria-hidden="true">RM</span>
+                        <div>
+                            <strong>Rohan Mehta</strong>
+                            <small>Counter staff, City Care Clinic</small>
+                        </div>
+                    </div>
+                </article>
+                <article class="testimonial-card">
+                    <div class="testimonial-stars" role="img" aria-label="5 out of 5 stars">
+                        <i data-lucide="star" aria-hidden="true"></i>
+                        <i data-lucide="star" aria-hidden="true"></i>
+                        <i data-lucide="star" aria-hidden="true"></i>
+                        <i data-lucide="star" aria-hidden="true"></i>
+                        <i data-lucide="star" aria-hidden="true"></i>
+                    </div>
+                    <p class="testimonial-quote">&ldquo;The priority option made a stressful morning manageable. We knew exactly how long we had before our turn.&rdquo;</p>
+                    <div class="testimonial-person">
+                        <span class="avatar avatar-coral" aria-hidden="true">PN</span>
+                        <div>
+                            <strong>Priya Nair</strong>
+                            <small>Parent, Riverside Diagnostics</small>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <!-- /DUMMY -->
+            <p class="testimonial-source"><i data-lucide="info" aria-hidden="true"></i> Sample testimonials for the Phase 1 design preview.</p>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" aria-labelledby="cta-title">
+        <div class="container">
+            <div class="cta-card">
+                <div class="cta-copy">
+                    <span class="eyebrow">Your time is precious</span>
+                    <h2 id="cta-title">Ready to leave the line behind?</h2>
+                    <p>Join a queue from anywhere and let Kataar handle the wait. It takes less than a minute to get your first token.</p>
+                </div>
+                <div class="cta-actions">
+                    <a class="btn btn-primary btn-lg" th:href="@{/register}">
+                        Join a Queue
+                        <i data-lucide="arrow-right" aria-hidden="true"></i>
+                    </a>
+                    <a class="btn btn-ghost btn-lg" th:href="@{/login}">Log in</a>
+                </div>
+                <div class="cta-ticket" aria-hidden="true">
+                    <span>NEXT TOKEN</span>
+                    <strong>A-042</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/footer :: siteFooter}"></footer>
+<th:block th:replace="~{fragments/head :: scripts}"></th:block>
+</body>
+</html>

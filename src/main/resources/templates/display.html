@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(title='Live display - Kataar', description='Live now-serving board for the City Care Clinic virtual queue.')}"></head>
+<body class="display-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<main class="display-shell" id="main">
+    <header class="display-top">
+        <a href="/" class="brand brand-light" th:href="@{/}" aria-label="Kataar home">
+            <span class="brand-mark" aria-hidden="true"><i data-lucide="ticket"></i></span>
+            <span class="brand-name">kataar<span class="brand-dot">.</span></span>
+        </a>
+        <div class="display-top-meta">
+            <span class="display-live">
+                <span class="status-dot" aria-hidden="true"></span>
+                Live queue
+            </span>
+            <div>
+                <div class="display-clock" data-display-clock>2:18 PM</div>
+                <div class="display-date" data-display-date>Tuesday, 22 December 2026</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="demo-region display-main" data-demo-region>
+        <div class="demo-normal display-main-inner">
+            <section class="display-now" aria-labelledby="display-now-title">
+                <p class="display-now-label" id="display-now-title">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    Now serving
+                </p>
+                <!-- DUMMY now serving -->
+                <div class="display-token">A-041</div>
+                <p class="display-service"><strong>General OPD</strong> &middot; City Care Clinic</p>
+                <p class="visually-hidden" aria-live="polite">Now serving token A-041 at Counter 3 for General OPD.</p>
+                <div class="display-now-foot">
+                    <div class="display-counter">
+                        <i data-lucide="monitor" aria-hidden="true"></i>
+                        <div>
+                            <span>Please proceed to</span>
+                            <strong>Counter 3</strong>
+                        </div>
+                    </div>
+                    <div class="display-counter">
+                        <i data-lucide="users" aria-hidden="true"></i>
+                        <div>
+                            <span>In queue</span>
+                            <strong>8 waiting</strong>
+                        </div>
+                    </div>
+                    <span class="display-hint">
+                        <i data-lucide="bell" aria-hidden="true"></i>
+                        Please have your token ready
+                    </span>
+                </div>
+                <!-- /DUMMY -->
+            </section>
+
+            <aside class="display-next" aria-labelledby="up-next-title">
+                <div class="display-next-head">
+                    <h2 id="up-next-title">Up next</h2>
+                    <span>Updates automatically</span>
+                </div>
+                <div class="display-next-list">
+                    <!-- DUMMY next tokens -->
+                    <div class="display-next-item">
+                        <span class="display-next-token">A-043</span>
+                        <span class="display-next-copy">
+                            <strong>Priority &middot; General OPD</strong>
+                            <small>Please stay close to the counter</small>
+                        </span>
+                        <span class="display-next-time">~3 min</span>
+                    </div>
+                    <div class="display-next-item">
+                        <span class="display-next-token">A-042</span>
+                        <span class="display-next-copy">
+                            <strong>General OPD</strong>
+                            <small>Checked in at 2:02 PM</small>
+                        </span>
+                        <span class="display-next-time">~6 min</span>
+                    </div>
+                    <div class="display-next-item">
+                        <span class="display-next-token">A-044</span>
+                        <span class="display-next-copy">
+                            <strong>General OPD</strong>
+                            <small>Checked in at 2:10 PM</small>
+                        </span>
+                        <span class="display-next-time">~9 min</span>
+                    </div>
+                    <div class="display-next-item">
+                        <span class="display-next-token">B-012</span>
+                        <span class="display-next-copy">
+                            <strong>Priority &middot; Billing</strong>
+                            <small>Counter 1</small>
+                        </span>
+                        <span class="display-next-time">~4 min</span>
+                    </div>
+                    <!-- /DUMMY -->
+                </div>
+                <div class="display-qr">
+                    <img src="/img/qr-placeholder.svg" th:src="@{/img/qr-placeholder.svg}" alt="QR code to join the virtual queue" width="62" height="62">
+                    <div>
+                        <strong>Join from your phone</strong>
+                        <p>Scan the code at the entrance or visit kataar.app to book a token.</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <div th:replace="~{fragments/states :: skeleton}"></div>
+        <div th:replace="~{fragments/states :: empty(icon='users', title='No one is waiting right now', text='The queue is empty. New tokens will appear here as soon as they are called.', actionHref='', actionLabel='')}"></div>
+        <div th:replace="~{fragments/states :: error(title='Display connection lost', text='We cannot reach the live queue. Reconnecting automatically, or try again below.')}"></div>
+    </div>
+
+    <footer class="display-foot">
+        <span class="display-ticker">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            Please keep your token ready. Priority customers are called in order of need.
+        </span>
+        <span>Powered by Kataar &middot; Skip the line. Own your time.</span>
+    </footer>
+</main>
+
+<th:block th:replace="~{fragments/head :: scripts}"></th:block>
+</body>
+</html>

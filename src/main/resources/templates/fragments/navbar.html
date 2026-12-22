@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<header th:fragment="navbar" class="site-nav" data-site-nav>
+    <div class="container nav-inner">
+        <a href="/" class="brand" th:href="@{/}" aria-label="Kataar home">
+            <span class="brand-mark" aria-hidden="true"><i data-lucide="ticket"></i></span>
+            <span class="brand-name">kataar<span class="brand-dot">.</span></span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu"
+                aria-label="Open navigation menu" data-nav-toggle>
+            <i data-lucide="menu" data-nav-icon-open></i>
+            <i data-lucide="x" data-nav-icon-close></i>
+        </button>
+
+        <nav id="site-menu" class="site-menu" aria-label="Main navigation" data-nav-menu>
+            <a class="nav-link" th:href="@{/#how-it-works}">How it works</a>
+            <a class="nav-link" th:href="@{/#features}">Features</a>
+            <a class="nav-link" th:href="@{/#benefits}">Benefits</a>
+            <a class="nav-link" th:href="@{/#testimonials}">Stories</a>
+            <div class="nav-actions">
+                <a class="btn btn-ghost" th:href="@{/login}">Log in</a>
+                <a class="btn btn-primary" th:href="@{/register}">
+                    Join a Queue
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+</body>
+</html>

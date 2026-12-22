@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(title='My token - Kataar', description='Track your live queue position, estimated wait and QR check-in for your Kataar token.')}"></head>
+<body class="app-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="app-shell">
+    <th:block th:replace="~{fragments/dashboard-sidebar :: sidebar(role='user', active='token')}"></th:block>
+
+    <div class="app-main">
+        <header class="app-topbar">
+            <button class="icon-btn sidebar-toggle" type="button" aria-label="Open navigation"
+                    aria-controls="app-sidebar" aria-expanded="false" data-sidebar-toggle>
+                <i data-lucide="menu" aria-hidden="true"></i>
+            </button>
+            <div class="app-topbar-title">
+                <h1>My token</h1>
+                <p>Live queue updates &middot; General OPD</p>
+            </div>
+            <div class="app-topbar-actions">
+                <span class="topbar-date"><i data-lucide="calendar" aria-hidden="true"></i> Tue, 22 Dec</span>
+                <a href="#" class="icon-btn" th:href="@{/dashboard#notifications}" aria-label="View notifications">
+                    <i data-lucide="bell" aria-hidden="true"></i>
+                    <span class="icon-dot"></span>
+                </a>
+                <div class="topbar-user">
+                    <span class="avatar avatar-lime" aria-hidden="true">AK</span>
+                    <span class="topbar-user-meta">
+                        <strong>Aisha Khan</strong>
+                        <small>Customer</small>
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-content" id="main">
+            <div class="page-head">
+                <div class="page-head-copy">
+                    <a class="panel-link mb-2" th:href="@{/dashboard}">
+                        <i data-lucide="arrow-left" aria-hidden="true"></i>
+                        Back to dashboard
+                    </a>
+                    <h1 class="page-title">Your live token</h1>
+                    <p class="page-subtitle">Keep this page open. Your position updates automatically as the queue moves.</p>
+                </div>
+                <div class="page-head-actions">
+                    <a class="btn btn-outline" th:href="@{/display}">
+                        <i data-lucide="tv" aria-hidden="true"></i>
+                        Live display
+                    </a>
+                    <a class="btn btn-primary" th:href="@{/book-token}">
+                        <i data-lucide="plus" aria-hidden="true"></i>
+                        Book another
+                    </a>
+                </div>
+            </div>
+
+            <div class="demo-region" data-demo-region data-active-ticket-region>
+                <div class="demo-normal">
+                    <div class="token-layout">
+                        <div class="dashboard-main">
+                            <!-- DUMMY active token -->
+                            <article class="token-hero" data-token-value="A-042">
+                                <div class="ticket-card-head">
+                                    <span class="badge badge-live">
+                                        <span class="status-dot" aria-hidden="true"></span>
+                                        Active token
+                                    </span>
+                                    <span class="ticket-id">#KTR-2481</span>
+                                </div>
+                                <div class="token-hero-body">
+                                    <div>
+                                        <span class="ticket-label">Your token</span>
+                                        <div class="token-number">A<span class="token-sep">-</span>042</div>
+                                        <p class="ticket-service"><strong>General OPD</strong> &middot; City Care Clinic &middot; Counter 3</p>
+                                    </div>
+                                    <div class="qr-box qr-box-lg">
+                                        <img src="/img/qr-placeholder.svg" th:src="@{/img/qr-placeholder.svg}" alt="QR code placeholder for token A-042" width="132" height="132">
+                                    </div>
+                                </div>
+                                <div class="token-live-stats">
+                                    <div>
+                                        <span>Your position</span>
+                                        <strong class="lime">#7</strong>
+                                    </div>
+                                    <div>
+                                        <span>People ahead</span>
+                                        <strong>6</strong>
+                                    </div>
+                                    <div>
+                                        <span>Estimated wait</span>
+                                        <strong>~12 min</strong>
+                                    </div>
+                                </div>
+                                <div class="active-ticket-progress">
+                                    <div class="progress-label">
+                                        <span>Queue progress</span>
+                                        <strong>68%</strong>
+                                    </div>
+                                    <div class="progress-track" role="progressbar" aria-label="Queue progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68">
+                                        <div class="progress-fill" data-progress="68"></div>
+                                    </div>
+                                </div>
+                                <div class="ticket-actions">
+                                    <button class="btn btn-white btn-sm" type="button" data-copy-token="A-042">
+                                        <i data-lucide="copy" aria-hidden="true"></i>
+                                        Copy token
+                                    </button>
+                                    <button class="btn btn-outline btn-sm" type="button" data-toast="Directions opened in a new tab. (Demo only)">
+                                        <i data-lucide="map-pin" aria-hidden="true"></i>
+                                        Get directions
+                                    </button>
+                                    <button class="btn btn-outline btn-sm" type="button" data-dialog-open="cancel-token-dialog">
+                                        <i data-lucide="x" aria-hidden="true"></i>
+                                        Cancel token
+                                    </button>
+                                </div>
+                            </article>
+                            <!-- /DUMMY -->
+
+                            <div class="token-info-grid">
+                                <div class="token-info-item">
+                                    <i data-lucide="calendar" aria-hidden="true"></i>
+                                    <div>
+                                        <span>Booked for</span>
+                                        <strong>Today, 2:30 PM</strong>
+                                    </div>
+                                </div>
+                                <div class="token-info-item">
+                                    <i data-lucide="map-pin" aria-hidden="true"></i>
+                                    <div>
+                                        <span>Location</span>
+                                        <strong>City Care Clinic</strong>
+                                    </div>
+                                </div>
+                                <div class="token-info-item">
+                                    <i data-lucide="stethoscope" aria-hidden="true"></i>
+                                    <div>
+                                        <span>Service</span>
+                                        <strong>General OPD</strong>
+                                    </div>
+                                </div>
+                                <div class="token-info-item">
+                                    <i data-lucide="accessibility" aria-hidden="true"></i>
+                                    <div>
+                                        <span>Queue type</span>
+                                        <strong>Standard</strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <section class="panel-card" aria-labelledby="timeline-title">
+                                <div class="panel-head">
+                                    <div>
+                                        <h2 id="timeline-title">Queue updates</h2>
+                                        <p>Everything that has happened with token A-042.</p>
+                                    </div>
+                                    <span class="badge badge-live"><span class="status-dot" aria-hidden="true"></span> Live</span>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="timeline">
+                                        <div class="timeline-item is-done">
+                                            <span class="timeline-dot" aria-hidden="true"><i data-lucide="check"></i></span>
+                                            <div class="timeline-copy">
+                                                <strong>Token booked</strong>
+                                                <p>Your place in the General OPD queue was confirmed.</p>
+                                                <time datetime="2026-12-22T13:46">1:46 PM</time>
+                                            </div>
+                                        </div>
+                                        <div class="timeline-item is-done">
+                                            <span class="timeline-dot" aria-hidden="true"><i data-lucide="map-pin"></i></span>
+                                            <div class="timeline-copy">
+                                                <strong>Checked in at the counter</strong>
+                                                <p>QR scanned at Counter 3. You joined the live queue.</p>
+                                                <time datetime="2026-12-22T14:02">2:02 PM</time>
+                                            </div>
+                                        </div>
+                                        <div class="timeline-item is-current">
+                                            <span class="timeline-dot" aria-hidden="true"><i data-lucide="bell"></i></span>
+                                            <div class="timeline-copy">
+                                                <strong>Now serving A-036</strong>
+                                                <p>You are 6 places away. Start heading over when A-039 is called.</p>
+                                                <time datetime="2026-12-22T14:10">2:10 PM</time>
+                                            </div>
+                                        </div>
+                                        <div class="timeline-item">
+                                            <span class="timeline-dot" aria-hidden="true"><i data-lucide="clock"></i></span>
+                                            <div class="timeline-copy">
+                                                <strong>Your turn</strong>
+                                                <p>Estimated around 2:30 PM. We will send a nudge 10 minutes before.</p>
+                                                <time datetime="2026-12-22T14:30">Estimated 2:30 PM</time>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="panel-card" aria-labelledby="arrive-title">
+                                <div class="panel-head">
+                                    <div>
+                                        <h2 id="arrive-title">Before you arrive</h2>
+                                        <p>Three small things that keep the queue moving.</p>
+                                    </div>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="benefit-list">
+                                        <div class="benefit-item">
+                                            <span class="benefit-check" aria-hidden="true"><i data-lucide="check"></i></span>
+                                            <div>
+                                                <h3>Bring a photo ID</h3>
+                                                <p>The counter may ask for it when you check in.</p>
+                                            </div>
+                                        </div>
+                                        <div class="benefit-item">
+                                            <span class="benefit-check" aria-hidden="true"><i data-lucide="check"></i></span>
+                                            <div>
+                                                <h3>Arrive 5 minutes early</h3>
+                                                <p>That is enough time to scan your QR and settle in.</p>
+                                            </div>
+                                        </div>
+                                        <div class="benefit-item">
+                                            <span class="benefit-check" aria-hidden="true"><i data-lucide="check"></i></span>
+                                            <div>
+                                                <h3>Running late? Let us know</h3>
+                                                <p>Call the counter before your turn is called to keep your place.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+
+                        <aside class="token-side" aria-label="Token actions">
+                            <section class="panel-card token-actions-card" aria-labelledby="manage-title">
+                                <h3 id="manage-title">Manage token</h3>
+                                <p>Quick actions for token A-042.</p>
+                                <div class="token-action-list">
+                                    <button class="btn btn-primary" type="button" data-toast="Calendar invite added. (Demo only)">
+                                        <i data-lucide="calendar-plus" aria-hidden="true"></i>
+                                        Add to calendar
+                                    </button>
+                                    <button class="btn btn-outline" type="button" data-copy-token="A-042">
+                                        <i data-lucide="copy" aria-hidden="true"></i>
+                                        Copy token number
+                                    </button>
+                                    <button class="btn btn-outline" type="button" data-toast="A reminder will be sent 10 minutes before your turn. (Demo only)">
+                                        <i data-lucide="bell" aria-hidden="true"></i>
+                                        Remind me before my turn
+                                    </button>
+                                    <button class="btn btn-coral" type="button" data-dialog-open="cancel-token-dialog">
+                                        <i data-lucide="x" aria-hidden="true"></i>
+                                        Cancel this token
+                                    </button>
+                                </div>
+                                <div class="token-share">
+                                    <label class="visually-hidden" for="token-share-link">Shareable token link</label>
+                                    <input class="form-control" id="token-share-link" type="text" value="kataar.app/t/A-042" readonly>
+                                    <button class="icon-btn" type="button" data-copy-token="A-042" aria-label="Copy token link">
+                                        <i data-lucide="copy" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </section>
+
+                            <section class="panel-card" aria-labelledby="snapshot-title">
+                                <div class="panel-head">
+                                    <div>
+                                        <h2 id="snapshot-title">Queue snapshot</h2>
+                                        <p>General OPD right now.</p>
+                                    </div>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="summary-list mb-0">
+                                        <div class="summary-row"><span>Now serving</span><strong class="mono">A-036</strong></div>
+                                        <div class="summary-row"><span>People in queue</span><strong>8</strong></div>
+                                        <div class="summary-row"><span>Average service</span><strong>4 min</strong></div>
+                                        <div class="summary-row"><span>Counter</span><strong>Counter 3</strong></div>
+                                        <div class="summary-row"><span>Last updated</span><strong>Just now</strong></div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="help-card" aria-labelledby="token-help-title">
+                                <span class="help-icon" aria-hidden="true"><i data-lucide="life-buoy"></i></span>
+                                <h3 id="token-help-title">Can&rsquo;t make it?</h3>
+                                <p>Cancel at least 10 minutes before your turn and your place is released to the next person.</p>
+                                <button class="btn" type="button" data-toast="Support chat is coming in a later phase.">
+                                    Contact support
+                                    <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                                </button>
+                            </section>
+                        </aside>
+                    </div>
+                </div>
+
+                <div th:replace="~{fragments/states :: skeleton}"></div>
+                <div th:replace="~{fragments/states :: empty(icon='ticket', title='No active token', text='This token has been completed or cancelled. Book a new token to join the queue again.', actionHref='/book-token', actionLabel='Book a new token')}"></div>
+                <div th:replace="~{fragments/states :: error(title='Could not load this token', text='Your live position is temporarily unavailable. Check your connection and try again.')}"></div>
+            </div>
+        </main>
+
+        <div th:replace="~{fragments/footer :: footerMini}"></div>
+    </div>
+</div>
+
+<nav th:replace="~{fragments/mobile-dock :: dock(role='user', active='token')}"></nav>
+
+<dialog class="app-dialog" id="cancel-token-dialog" aria-labelledby="cancel-token-title">
+    <div class="dialog-head">
+        <span class="dialog-icon" aria-hidden="true"><i data-lucide="alert-triangle"></i></span>
+        <button class="dialog-close" type="button" data-dialog-close aria-label="Close dialog">
+            <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+    </div>
+    <div class="dialog-body">
+        <h2 id="cancel-token-title">Cancel token A-042?</h2>
+        <p>You will lose your place in the General OPD queue. You can always book a new token later.</p>
+    </div>
+    <div class="dialog-actions">
+        <button class="btn btn-outline" type="button" data-dialog-close>Keep my token</button>
+        <button class="btn btn-coral" type="button" data-cancel-token data-dialog-close>Yes, cancel token</button>
+    </div>
+</dialog>
+
+<th:block th:replace="~{fragments/head :: scripts}"></th:block>
+</body>
+</html>
